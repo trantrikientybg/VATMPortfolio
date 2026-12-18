@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import type { NavItem, SectionId } from '../data/portfolioData';
 import { cn } from '../lib/utils';
 import { LemonSliceIcon } from './BotanicalIcons';
+import { ScrollProgress } from './ui/ScrollProgress';
 
 interface NavbarProps {
   brandName: string;
@@ -41,27 +42,25 @@ export function Navbar({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-lemon/75 bg-white/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-md">
       <nav
         aria-label="Điều hướng chính"
-        className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8"
       >
-        {/* Left brand mark */}
+        {/* Minimal Editorial Wordmark */}
         <a
           href="#mo-dau"
           onClick={(e) => handleLinkClick(e, 'mo-dau')}
-          className="group inline-flex items-center gap-2.5 rounded-full py-1 pr-2 transition-colors"
+          className="group inline-flex items-center gap-2 py-1 text-ink transition-colors hover:text-olive"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-lemon bg-cream text-[#C7A914] shadow-2xs transition-transform duration-300 group-hover:rotate-12">
-            <LemonSliceIcon className="h-5 w-5" />
-          </span>
-          <span className="font-display text-xl font-semibold tracking-tight text-citrus">
+          <LemonSliceIcon className="h-4 w-4 text-olive transition-transform duration-300 group-hover:rotate-45" />
+          <span className="font-display text-xl font-normal tracking-[-0.02em]">
             {brandName}
           </span>
         </a>
 
-        {/* Desktop navigation */}
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Desktop navigation — quiet typographic links with sliding 1.5px olive underline */}
+        <ul className="hidden items-center gap-7 md:flex">
           {items.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -71,24 +70,23 @@ export function Navbar({
                   onClick={(e) => handleLinkClick(e, item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'relative inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200',
+                    'relative inline-flex py-1.5 text-[13px] tracking-[0.04em] transition-colors duration-200',
                     isActive
-                      ? 'text-ink'
-                      : 'text-ink-muted hover:bg-cream hover:text-ink'
+                      ? 'font-medium text-ink'
+                      : 'font-normal text-ink-muted hover:text-ink'
                   )}
                 >
+                  <span>{item.label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavPill"
+                      layoutId="activeNavUnderline"
                       transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 32,
+                        duration: 0.28,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="absolute inset-0 -z-10 rounded-full border border-mint bg-lemon"
+                      className="absolute inset-x-0 -bottom-[2px] h-[1.5px] bg-olive"
                     />
                   )}
-                  <span className="relative z-10">{item.label}</span>
                 </a>
               </li>
             );
@@ -102,15 +100,18 @@ export function Navbar({
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-lemon/80 bg-cream/70 text-ink transition-colors hover:bg-lemon/60 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-hairline text-ink transition-colors hover:bg-stone md:hidden"
         >
           {mobileOpen ? (
-            <X className="h-5 w-5" strokeWidth={1.5} />
+            <X className="h-4.5 w-4.5" strokeWidth={1.5} />
           ) : (
-            <Menu className="h-5 w-5" strokeWidth={1.5} />
+            <Menu className="h-4.5 w-4.5" strokeWidth={1.5} />
           )}
         </button>
       </nav>
+
+      {/* Ultra-thin 1.5px scroll progress bar flush at bottom of navbar */}
+      <ScrollProgress className="absolute inset-x-0 bottom-0" />
 
       {/* Mobile dropdown drawer */}
       <AnimatePresence>
@@ -120,11 +121,11 @@ export function Navbar({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-lemon/60 bg-white/95 backdrop-blur-md md:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-hairline bg-paper/98 backdrop-blur-md md:hidden"
           >
-            <ul className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-4">
-              {items.map((item) => {
+            <ul className="mx-auto flex max-w-6xl flex-col divide-y divide-hairline px-6 py-2">
+              {items.map((item, index) => {
                 const isActive = activeSection === item.id;
                 return (
                   <li key={item.id}>
@@ -133,13 +134,21 @@ export function Navbar({
                       onClick={(e) => handleLinkClick(e, item.id)}
                       aria-current={isActive ? 'page' : undefined}
                       className={cn(
-                        'block rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors',
+                        'flex items-center justify-between py-3.5 text-sm transition-colors',
                         isActive
-                          ? 'border border-mint bg-lemon text-ink'
-                          : 'text-ink-muted hover:bg-cream hover:text-ink'
+                          ? 'font-medium text-ink'
+                          : 'text-ink-muted hover:text-ink'
                       )}
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      <span
+                        className={cn(
+                          'tabular-index text-xs',
+                          isActive ? 'text-olive' : 'text-ink-subtle'
+                        )}
+                      >
+                        0{index + 1}
+                      </span>
                     </a>
                   </li>
                 );

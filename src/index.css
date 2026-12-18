@@ -1,46 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* Typography */
+  /* Editorial Typography */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* LEMON SUMMER Locked Palette (GEMINI.md) */
-  --color-cream: #FFF8D9;
-  --color-cream-light: #FFFDF4;
-  --color-lemon: #F7E96B;
-  --color-lemon-soft: #FBF4B8;
+  /* Quiet-Luxury Citrus Palette */
+  --color-paper: #F7F5EE;
+  --color-stone: #EFECE2;
   --color-surface: #FFFFFF;
-  --color-mint: #B9D9A7;
-  --color-citrus: #789B55;
-  --color-citrus-dark: #5E7D40;
-  --color-bark: #9B7955;
-  --color-ink: #24331B;
-  --color-ink-muted: #4F5E45;
+  --color-sheet: #FAF8F3;
+  --color-ink: #141A12;
+  --color-ink-muted: #555E50;
+  --color-ink-subtle: #7A8374;
+  --color-olive: #5C7546;
+  --color-olive-dark: #455934;
+  --color-citron: #E9D852;
+  --color-charcoal: #141A12;
+  --color-charcoal-deep: #1C2617;
+  --color-hairline: rgba(20, 26, 18, 0.10);
+  --color-hairline-strong: rgba(20, 26, 18, 0.22);
 }
 
 :root {
-  --bg-cream: #FFF8D9;
-  --bg-cream-light: #FFFDF4;
-  --lemon-pastel: #F7E96B;
-  --lemon-soft: #FBF4B8;
-  --surface-white: #FFFFFF;
-  --surface-glass: rgba(255, 255, 255, 0.88);
-  --mint-leaf: #B9D9A7;
-  --citrus-deep: #789B55;
-  --citrus-darker: #5E7D40;
-  --warm-bark: #9B7955;
-  --ink-primary: #24331B;
-  --ink-secondary: #4F5E45;
-  --border-lemon: rgba(247, 233, 107, 0.72);
-  --border-mint: rgba(185, 217, 167, 0.78);
-  --shadow-editorial: 0 10px 30px -12px rgba(36, 51, 27, 0.08);
-  --radius-card: 1.5rem;
+  --bg-paper: #F7F5EE;
+  --bg-stone: #EFECE2;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #141A12;
+  --ink-secondary: #555E50;
+  --accent-citron: #E9D852;
+  --accent-olive: #5C7546;
+  --line-hairline: rgba(20, 26, 18, 0.10);
 }
 
 @layer base {
   html {
-    background-color: var(--bg-cream);
+    background-color: var(--bg-paper);
     color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -52,7 +47,7 @@
   body {
     min-height: 100vh;
     margin: 0;
-    background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-cream-light) 48%, var(--bg-cream) 100%);
+    background-color: var(--bg-paper);
     color: var(--ink-primary);
     line-height: 1.7;
     overflow-x: clip;
@@ -60,96 +55,26 @@
 
   h1,
   h2,
-  h3 {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-  }
-
+  h3,
   .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
   }
 
-  p {
-    color: var(--ink-secondary);
-  }
-
   ::selection {
-    background-color: var(--lemon-pastel);
+    background-color: rgba(233, 216, 82, 0.45);
     color: var(--ink-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--citrus-deep);
+    outline: 2px solid var(--accent-olive);
     outline-offset: 3px;
-    border-radius: 0.375rem;
+    border-radius: 2px;
   }
 }
 
-.editorial-card {
-  background-color: var(--surface-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-lemon);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-editorial);
-}
-
-/* Subtle Komorebi sunlight & botanical micro-motion */
-@keyframes komorebi-sway {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(18px, -12px, 0) scale(1.04);
-  }
-}
-
-@keyframes botanical-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) rotate(3deg);
-  }
-}
-
-@keyframes droplet-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-    opacity: 0.55;
-  }
-}
-
-.komorebi-drift {
-  animation: komorebi-sway 18s ease-in-out infinite;
-}
-
-.komorebi-drift-slow {
-  animation: komorebi-sway 24s ease-in-out infinite reverse;
-}
-
-.botanical-float {
-  animation: botanical-float 11s ease-in-out infinite;
-}
-
-.botanical-float-slow {
-  animation: botanical-float 16s ease-in-out infinite;
-}
-
-.droplet-drift {
-  animation: droplet-drift 6.5s ease-in-out infinite;
-}
-
-.droplet-drift-delayed {
-  animation: droplet-drift 8s ease-in-out 2s infinite;
+.tabular-index {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

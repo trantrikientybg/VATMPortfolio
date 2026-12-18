@@ -1,12 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import type { ContactData, PersonalInfo } from '../../data/portfolioData';
-import {
-  IceCubeIcon,
-  LemonSliceIcon,
-  LemonadeGlassIcon,
-  MintLeafIcon,
-  WaterDropIcon,
-} from '../BotanicalIcons';
+import { Magnet } from '../ui/Magnet';
 
 interface ContactSectionProps {
   contact: ContactData;
@@ -18,95 +12,88 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
     <footer
       id="lien-he"
       aria-labelledby="contact-heading"
-      className="relative mt-10 scroll-mt-24 overflow-hidden text-white"
+      className="relative scroll-mt-20 overflow-hidden text-paper"
       style={{
-        background:
-          'linear-gradient(135deg, #3D5B27 0%, #587A3B 42%, #789B55 74%, #C8CE54 93%, #F7E96B 100%)',
+        background: 'linear-gradient(160deg, #141A12 0%, #1C2617 100%)',
       }}
     >
-      {/* Subtle deep-green radial scrim behind centered content to ensure WCAG AA contrast for white text */}
+      {/* Whisper-soft sunlit citron corner glow (opacity 0.08) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-[28rem] w-[28rem] rounded-full blur-3xl"
         style={{
           background:
-            'radial-gradient(ellipse 72% 78% at 50% 48%, rgba(36, 51, 27, 0.34) 0%, rgba(36, 51, 27, 0.12) 65%, transparent 100%)',
+            'radial-gradient(circle, rgba(233, 216, 82, 0.08) 0%, transparent 70%)',
         }}
       />
 
-      {/* Decorative botanical summer elements */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
-      >
-        <LemonSliceIcon className="botanical-float-slow absolute -top-8 left-[5%] h-32 w-32 text-lemon/25" />
-        <LemonadeGlassIcon className="botanical-float absolute right-[6%] bottom-10 hidden h-28 w-24 text-white/25 md:block" />
-        <MintLeafIcon className="botanical-float-slow absolute bottom-12 left-[8%] hidden h-20 w-20 -rotate-12 text-mint/30 sm:block" />
-        <IceCubeIcon className="absolute top-12 right-[12%] h-10 w-10 rotate-12 text-white/25" />
-        <IceCubeIcon className="absolute bottom-28 right-[18%] hidden h-7 w-7 -rotate-6 text-white/20 sm:block" />
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center sm:py-32 lg:px-8">
+        <span className="tabular-index text-[11px] tracking-[0.2em] text-citron/85 uppercase">
+          05 / LIÊN HỆ
+        </span>
 
-        {/* Gently drifting water droplets */}
-        <WaterDropIcon className="droplet-drift absolute top-[26%] left-[18%] h-4.5 w-4.5 text-white/35" />
-        <WaterDropIcon className="droplet-drift-delayed absolute top-[34%] right-[20%] h-4 w-4 text-lemon/50" />
-        <WaterDropIcon className="droplet-drift absolute bottom-[30%] left-[24%] h-3.5 w-3.5 text-white/30" />
-      </div>
-
-      {/* Centered content */}
-      <div className="relative z-10 mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
         {/* Bilingual quote */}
-        <figure className="mx-auto max-w-2xl">
-          <blockquote className="font-display text-lg italic leading-relaxed text-white sm:text-xl">
+        <figure className="mx-auto mt-8 max-w-2xl">
+          <blockquote className="font-display text-lg font-light italic leading-relaxed text-paper/85 sm:text-xl">
             &ldquo;{contact.quote.en}&rdquo;
           </blockquote>
-          <figcaption className="mt-2 text-sm italic text-white/85 sm:text-base">
-            (Tạm dịch: {contact.quote.vi})
+          <figcaption className="mt-2.5 text-sm text-paper/60">
+            Tạm dịch: {contact.quote.vi}
           </figcaption>
         </figure>
 
-        {/* Large white serif heading */}
+        {/* Monumental Editorial Serif Heading */}
         <h2
           id="contact-heading"
-          className="mt-9 font-display text-4xl font-semibold tracking-[0.08em] text-white sm:text-5xl lg:text-6xl"
+          className="mt-12 font-display text-5xl font-light tracking-[-0.02em] text-paper sm:text-6xl md:text-7xl"
         >
           {contact.heading}
         </h2>
 
-        {/* Contact links */}
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
-          <a
-            href={`mailto:${contact.email}`}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-xs transition-all duration-200 hover:border-lemon hover:bg-lemon hover:text-ink sm:text-base"
-          >
-            <Mail className="h-4.5 w-4.5 shrink-0" strokeWidth={1.5} />
-            <span className="underline decoration-white/75 underline-offset-4 group-hover:decoration-ink">
-              Gmail: {contact.email}
-            </span>
-          </a>
+        {/* Magnetic Minimalist Contact Links */}
+        <div className="mt-12 flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-12">
+          <Magnet padding={40} magnetStrength={4.5} maxOffset={5}>
+            <a
+              href={`mailto:${contact.email}`}
+              className="group relative inline-flex items-center gap-2.5 pb-1.5 text-sm font-normal tracking-[0.02em] text-paper transition-colors hover:text-citron sm:text-base"
+            >
+              <Mail className="h-4 w-4 text-citron/80" strokeWidth={1.35} />
+              <span>{contact.email}</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px bg-paper/35 transition-colors duration-200 group-hover:bg-citron"
+              />
+            </a>
+          </Magnet>
 
-          <a
-            href={contact.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-xs transition-all duration-200 hover:border-lemon hover:bg-lemon hover:text-ink sm:text-base"
-          >
-            <span className="underline decoration-white/75 underline-offset-4 group-hover:decoration-ink">
-              Facebook: {contact.facebookLabel}
-            </span>
-            <ArrowUpRight
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              strokeWidth={1.5}
-            />
-          </a>
+          <Magnet padding={40} magnetStrength={4.5} maxOffset={5}>
+            <a
+              href={contact.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center gap-2 pb-1.5 text-sm font-normal tracking-[0.02em] text-paper transition-colors hover:text-citron sm:text-base"
+            >
+              <span>{contact.facebookLabel}</span>
+              <ArrowUpRight
+                className="h-4 w-4 text-citron/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={1.35}
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px bg-paper/35 transition-colors duration-200 group-hover:bg-citron"
+              />
+            </a>
+          </Magnet>
         </div>
 
-        {/* Core portfolio message */}
-        <p className="mt-10 font-display text-sm tracking-wide text-lemon sm:text-base">
+        {/* Core message */}
+        <p className="mt-14 font-display text-sm font-light tracking-wide text-citron/90 sm:text-base">
           &ldquo;{personal.coreMessage.en} – {personal.coreMessage.vi}&rdquo;
         </p>
 
-        {/* Divider & footer line */}
-        <div className="mx-auto mt-10 max-w-2xl border-t border-white/25 pt-6">
-          <p className="text-xs leading-relaxed text-white/80 sm:text-sm">
+        {/* Refined footer line */}
+        <div className="mx-auto mt-12 max-w-2xl border-t border-white/15 pt-7">
+          <p className="tabular-index text-xs leading-relaxed text-paper/55">
             {contact.footerLine}
           </p>
         </div>

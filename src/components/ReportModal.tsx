@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ExternalLink, FileText, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import type { JourneyStage, ReportBlock } from '../data/portfolioData';
 
 interface ReportModalProps {
@@ -20,10 +20,10 @@ function renderTextWithLinks(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 break-all font-medium text-citrus underline decoration-mint underline-offset-4 transition-colors hover:text-ink"
+          className="inline-flex items-center gap-1 break-all font-normal text-olive underline decoration-olive/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
         >
           <span>{part}</span>
-          <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+          <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.25} />
         </a>
       );
     }
@@ -38,7 +38,7 @@ function renderReportBlock(block: ReportBlock, index: number) {
         return (
           <h4
             key={index}
-            className="mt-6 border-b border-dashed border-lemon pb-2 font-display text-lg font-semibold text-ink first:mt-0 sm:text-xl"
+            className="mt-8 border-b border-hairline pb-2.5 font-display text-lg font-normal text-ink first:mt-0 sm:text-xl"
           >
             {block.text}
           </h4>
@@ -47,7 +47,7 @@ function renderReportBlock(block: ReportBlock, index: number) {
       return (
         <h5
           key={index}
-          className="mt-5 font-display text-base font-semibold text-citrus sm:text-lg"
+          className="mt-6 text-xs font-medium tracking-[0.12em] text-olive uppercase"
         >
           {block.text}
         </h5>
@@ -57,7 +57,7 @@ function renderReportBlock(block: ReportBlock, index: number) {
       return (
         <p
           key={index}
-          className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]"
+          className="mt-3.5 text-sm leading-[1.8] text-ink-muted sm:text-[15px]"
         >
           {renderTextWithLinks(block.text)}
         </p>
@@ -65,15 +65,15 @@ function renderReportBlock(block: ReportBlock, index: number) {
 
     case 'bullets':
       return (
-        <ul key={index} className="mt-3 space-y-2.5 pl-1">
+        <ul key={index} className="mt-4 space-y-2.5">
           {block.items.map((item, itemIndex) => (
             <li
               key={itemIndex}
-              className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-muted sm:text-[15px]"
+              className="flex items-start gap-3 text-sm leading-[1.75] text-ink-muted sm:text-[15px]"
             >
               <span
                 aria-hidden="true"
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-citrus"
+                className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-olive"
               />
               <span>{renderTextWithLinks(item)}</span>
             </li>
@@ -85,14 +85,14 @@ function renderReportBlock(block: ReportBlock, index: number) {
       return (
         <figure
           key={index}
-          className="mt-4 rounded-2xl border border-lemon/80 bg-cream/75 p-4 sm:p-5"
+          className="mt-5 border-l border-olive bg-stone/65 px-5 py-4"
         >
           {block.label && (
-            <figcaption className="mb-1.5 text-xs font-semibold tracking-wide text-citrus">
+            <figcaption className="mb-1.5 text-[11px] font-medium tracking-[0.12em] text-olive uppercase">
               {block.label}
             </figcaption>
           )}
-          <blockquote className="font-display text-sm italic leading-relaxed text-ink sm:text-[15px]">
+          <blockquote className="font-display text-sm font-light italic leading-relaxed text-ink sm:text-[15px]">
             &ldquo;{block.text}&rdquo;
           </blockquote>
         </figure>
@@ -102,32 +102,32 @@ function renderReportBlock(block: ReportBlock, index: number) {
       return (
         <div
           key={index}
-          className="mt-4 overflow-x-auto rounded-2xl border border-lemon/80 bg-white"
+          className="mt-5 overflow-x-auto border-y border-hairline bg-surface"
         >
           <table className="w-full min-w-[540px] border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="bg-lemon/80 text-ink">
+              <tr className="border-b border-ink/25 text-[11px] tracking-[0.08em] text-ink-muted uppercase">
                 {block.headers.map((header, headerIndex) => (
                   <th
                     key={headerIndex}
                     scope="col"
-                    className="px-3.5 py-2.5 font-semibold whitespace-nowrap"
+                    className="px-3.5 py-3 font-medium whitespace-nowrap"
                   >
                     {header}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-dashed divide-hairline">
               {block.rows.map((row, rowIndex) => (
                 <tr
                   key={rowIndex}
-                  className="border-t border-dashed border-lemon/75 align-top transition-colors hover:bg-cream-light"
+                  className="align-top transition-colors hover:bg-paper/70"
                 >
                   {row.map((cell, cellIndex) => (
                     <td
                       key={cellIndex}
-                      className="px-3.5 py-2.5 leading-relaxed text-ink-muted"
+                      className="px-3.5 py-3 leading-relaxed text-ink-muted"
                     >
                       {renderTextWithLinks(cell)}
                     </td>
@@ -170,31 +170,28 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/35 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/55 p-4 backdrop-blur-[2px] sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="report-modal-title"
         >
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
+            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-lemon bg-white shadow-2xl"
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2px] border border-hairline-strong bg-sheet shadow-2xl"
           >
-            {/* Modal header */}
-            <div className="flex items-start justify-between gap-4 border-b border-lemon/75 bg-cream/65 px-6 py-5 sm:px-8">
+            {/* Reading Sheet Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-hairline bg-paper px-6 py-5 sm:px-9 sm:py-6">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-lemon px-3 py-1 text-xs font-semibold text-ink">
-                  <FileText className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>
-                    Chặng {stage.number} — {stage.shortTitle}
-                  </span>
-                </div>
+                <span className="tabular-index text-[11px] font-medium tracking-[0.16em] text-olive uppercase">
+                  Chặng {stage.number} · {stage.shortTitle}
+                </span>
                 <h3
                   id="report-modal-title"
-                  className="mt-2.5 font-display text-xl font-semibold text-ink sm:text-2xl"
+                  className="mt-2 font-display text-xl font-normal leading-snug text-ink sm:text-2xl"
                 >
                   {stage.reportTitle}
                 </h3>
@@ -209,31 +206,33 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Đóng hộp thoại báo cáo"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-lemon/80 bg-white text-ink transition-colors hover:bg-lemon/60"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-hairline text-ink transition-colors hover:bg-stone"
               >
-                <X className="h-5 w-5" strokeWidth={1.5} />
+                <X className="h-4.5 w-4.5" strokeWidth={1.5} />
               </button>
             </div>
 
-            {/* Scrollable report content */}
+            {/* Scrollable Reading Sheet Body */}
             <div
               data-lenis-prevent
-              className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-7"
+              className="flex-1 overflow-y-auto px-6 py-7 sm:px-9 sm:py-8"
             >
-              {stage.reportBlocks.map((block, index) =>
-                renderReportBlock(block, index)
-              )}
+              <div className="mx-auto max-w-2xl">
+                {stage.reportBlocks.map((block, index) =>
+                  renderReportBlock(block, index)
+                )}
+              </div>
             </div>
 
-            {/* Modal footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-lemon/75 bg-cream-light px-6 py-4 sm:px-8">
-              <span className="text-xs text-ink-muted">
+            {/* Reading Sheet Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-paper px-6 py-4 sm:px-9">
+              <span className="text-xs text-ink-subtle">
                 Tài liệu gốc: {stage.sourceFile}
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full bg-citrus px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-citrus-dark"
+                className="rounded-sm bg-charcoal px-5 py-2 text-xs font-medium tracking-[0.06em] text-paper uppercase transition-colors hover:bg-olive"
               >
                 Đóng
               </button>

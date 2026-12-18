@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { portfolioData, type SectionId } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
-import { SunlightBackdrop } from './components/SunlightBackdrop';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { JourneySection } from './components/sections/JourneySection';
@@ -66,7 +65,6 @@ export function App() {
           ratios.set(entry.target.id as SectionId, entry.intersectionRatio);
         }
 
-        // If near bottom of document, highlight Contact
         const atBottom =
           window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 48;
@@ -98,7 +96,7 @@ export function App() {
       observer.observe(el);
     }
 
-    const handleScrollBottom = () => {
+    const handleScrollBounds = () => {
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 48
@@ -109,10 +107,10 @@ export function App() {
       }
     };
 
-    window.addEventListener('scroll', handleScrollBottom, { passive: true });
+    window.addEventListener('scroll', handleScrollBounds, { passive: true });
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', handleScrollBottom);
+      window.removeEventListener('scroll', handleScrollBounds);
     };
   }, []);
 
@@ -122,7 +120,7 @@ export function App() {
     if (!target) return;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(`#${id}`, { offset: -80 });
+      lenisRef.current.scrollTo(`#${id}`, { offset: -72 });
     } else {
       target.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
@@ -138,15 +136,13 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-paper text-ink">
       <a
         href="#mo-dau"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-lemon focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-sm focus:bg-charcoal focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-paper"
       >
         Chuyển đến nội dung chính
       </a>
-
-      <SunlightBackdrop />
 
       <Navbar
         brandName={portfolioData.personal.displayName}
