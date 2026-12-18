@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* LEMON SUMMER Locked Palette (GEMINI.md) */
+  --color-cream: #FFF8D9;
+  --color-cream-light: #FFFDF4;
+  --color-lemon: #F7E96B;
+  --color-lemon-soft: #FBF4B8;
+  --color-surface: #FFFFFF;
+  --color-mint: #B9D9A7;
+  --color-citrus: #789B55;
+  --color-citrus-dark: #5E7D40;
+  --color-bark: #9B7955;
+  --color-ink: #24331B;
+  --color-ink-muted: #4F5E45;
+}
+
+:root {
+  --bg-cream: #FFF8D9;
+  --bg-cream-light: #FFFDF4;
+  --lemon-pastel: #F7E96B;
+  --lemon-soft: #FBF4B8;
+  --surface-white: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --mint-leaf: #B9D9A7;
+  --citrus-deep: #789B55;
+  --citrus-darker: #5E7D40;
+  --warm-bark: #9B7955;
+  --ink-primary: #24331B;
+  --ink-secondary: #4F5E45;
+  --border-lemon: rgba(247, 233, 107, 0.72);
+  --border-mint: rgba(185, 217, 167, 0.78);
+  --shadow-editorial: 0 10px 30px -12px rgba(36, 51, 27, 0.08);
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-cream-light) 48%, var(--bg-cream) 100%);
+    color: var(--ink-primary);
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  p {
+    color: var(--ink-secondary);
+  }
+
+  ::selection {
+    background-color: var(--lemon-pastel);
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--citrus-deep);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+}
+
+.editorial-card {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-lemon);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-editorial);
+}
+
+/* Subtle Komorebi sunlight & botanical micro-motion */
+@keyframes komorebi-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.04);
+  }
+}
+
+@keyframes botanical-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes droplet-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0.55;
+  }
+}
+
+.komorebi-drift {
+  animation: komorebi-sway 18s ease-in-out infinite;
+}
+
+.komorebi-drift-slow {
+  animation: komorebi-sway 24s ease-in-out infinite reverse;
+}
+
+.botanical-float {
+  animation: botanical-float 11s ease-in-out infinite;
+}
+
+.botanical-float-slow {
+  animation: botanical-float 16s ease-in-out infinite;
+}
+
+.droplet-drift {
+  animation: droplet-drift 6.5s ease-in-out infinite;
+}
+
+.droplet-drift-delayed {
+  animation: droplet-drift 8s ease-in-out 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
