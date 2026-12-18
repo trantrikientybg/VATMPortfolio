@@ -1,4 +1,5 @@
 import type { AboutData } from '../../data/portfolioData';
+import { FloatingCitrus } from '../FloatingCitrusLayer';
 import { BlurText } from '../ui/BlurText';
 
 interface AboutSectionProps {
@@ -9,9 +10,13 @@ export function AboutSection({ about }: AboutSectionProps) {
   const [leadParagraph, ...restParagraphs] = about.introParagraphs;
 
   return (
-    <section id="minh-la-ai" aria-labelledby="about-heading" className="scroll-mt-20">
-      {/* Main editorial sheet on porcelain paper */}
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
+    <section
+      id="minh-la-ai"
+      aria-labelledby="about-heading"
+      className="relative scroll-mt-20 bg-mint-cream"
+    >
+      {/* Main editorial sheet on Crisp Mint Cream (#F4FAF0) */}
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
         {/* Section index header */}
         <div className="flex items-baseline justify-between gap-4 border-t border-hairline pt-6">
           <span className="tabular-index text-xs tracking-[0.16em] text-olive">
@@ -68,9 +73,7 @@ export function AboutSection({ about }: AboutSectionProps) {
                     key={value.id}
                     className={[
                       'border-b border-hairline py-6 sm:py-7',
-                      index % 2 === 0
-                        ? 'sm:border-r sm:pr-8'
-                        : 'sm:pl-8',
+                      index % 2 === 0 ? 'sm:border-r sm:pr-8' : 'sm:pl-8',
                     ].join(' ')}
                   >
                     <span className="tabular-index text-[11px] tracking-[0.14em] text-ink-subtle">
@@ -97,7 +100,7 @@ export function AboutSection({ about }: AboutSectionProps) {
                 {about.goals.map((goal, index) => (
                   <li
                     key={index}
-                    className="group flex items-baseline gap-6 py-4.5 transition-colors duration-200 hover:bg-stone/50"
+                    className="group flex items-baseline gap-6 py-4.5 transition-colors duration-200 hover:bg-white/55"
                   >
                     <span className="tabular-index w-7 shrink-0 text-xs tracking-[0.12em] text-ink-subtle transition-colors group-hover:text-olive">
                       0{index + 1}
@@ -117,34 +120,59 @@ export function AboutSection({ about }: AboutSectionProps) {
         </div>
       </div>
 
-      {/* Full-bleed Botanical Charcoal Mission Band (#141A12) — unifies hero photo's dark mood */}
-      <div className="bg-charcoal text-paper">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
+      {/* Full-bleed Sunlit Lemon Orchard Green Mission Band (replaces dark charcoal) */}
+      <div
+        className="relative overflow-hidden text-sunlight"
+        style={{
+          background:
+            'linear-gradient(135deg, #1F4A23 0%, #3A6E31 60%, #568C3B 100%)',
+        }}
+      >
+        {/* Diagonal warm sunbeam glow (#F9EC68/20) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-[-4%] h-[28rem] w-[34rem] rotate-12 rounded-full blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(249, 236, 104, 0.22) 0%, transparent 70%)',
+          }}
+        />
+
+        {/* Scroll-rotating HD Lemon Slice tucked cleanly at outer right edge on xl+ */}
+        <FloatingCitrus
+          asset="lemon-slice.png"
+          yRange={[28, -32]}
+          rotateRange={[0, 75]}
+          className="absolute top-1/2 -right-12 z-[5] hidden w-36 -translate-y-1/2 opacity-90 xl:block"
+          imgClassName="drop-shadow-[0_22px_34px_rgba(16,42,18,0.38)]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left mission narrative */}
             <div className="lg:col-span-5">
               <span className="text-[11px] font-medium tracking-[0.18em] text-citron uppercase">
                 {about.missionTitle}
               </span>
-              <p className="mt-5 font-display text-2xl font-light leading-relaxed text-paper sm:text-[1.7rem]">
+              <p className="mt-5 font-display text-2xl font-light leading-relaxed text-sunlight sm:text-[1.7rem]">
                 {about.missionIntro}
               </p>
             </div>
 
-            {/* Right 2x2 hairline grid in crisp ivory/15 */}
-            <div className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 lg:col-span-7">
+            {/* Right 2x2 hairline grid in crisp warm ivory/20 */}
+            <div className="grid grid-cols-1 border-t border-white/20 sm:grid-cols-2 lg:col-span-7">
               {about.missionPoints.map((point, index) => (
                 <div
                   key={index}
                   className={[
-                    'border-b border-white/15 py-6',
+                    'border-b border-white/20 py-6',
                     index % 2 === 0 ? 'sm:border-r sm:pr-7' : 'sm:pl-7',
                   ].join(' ')}
                 >
-                  <span className="tabular-index text-xs tracking-[0.14em] text-citron">
+                  <span className="tabular-index text-xs font-medium tracking-[0.14em] text-citron">
                     0{index + 1}
                   </span>
-                  <p className="mt-3 text-[15px] leading-relaxed text-paper/85">
+                  <p className="mt-3 text-[15px] leading-relaxed text-sunlight/92">
                     {point}
                   </p>
                 </div>

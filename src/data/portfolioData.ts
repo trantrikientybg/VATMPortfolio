@@ -178,9 +178,9 @@ export const portfolioData: PortfolioData = {
       vi: 'Không ngừng học hỏi, luôn tò mò và để mỗi trải nghiệm mới làm hành trình của mình thêm rực rỡ.',
     },
     illustrationTag: 'Tuệ Mai',
-    heroImage: './images/hero-lemonade.jpg',
+    heroImage: './images/hero-lemonade.png',
     heroImageAlt:
-      'Ly nước chanh mùa hè mát lạnh với lát chanh vàng tươi, đá viên trong suốt và lá bạc hà',
+      'Ly nước chanh mùa hè dưới ánh nắng xuyên kẽ lá với lát chanh vàng tươi và lá bạc hà mát lạnh',
   },
 
   about: {

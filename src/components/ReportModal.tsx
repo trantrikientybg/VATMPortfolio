@@ -85,7 +85,7 @@ function renderReportBlock(block: ReportBlock, index: number) {
       return (
         <figure
           key={index}
-          className="mt-5 border-l border-olive bg-stone/65 px-5 py-4"
+          className="mt-5 border-l border-olive bg-mint-cream px-5 py-4"
         >
           {block.label && (
             <figcaption className="mb-1.5 text-[11px] font-medium tracking-[0.12em] text-olive uppercase">
@@ -122,7 +122,7 @@ function renderReportBlock(block: ReportBlock, index: number) {
               {block.rows.map((row, rowIndex) => (
                 <tr
                   key={rowIndex}
-                  className="align-top transition-colors hover:bg-paper/70"
+                  className="align-top transition-colors hover:bg-sunlight/80"
                 >
                   {row.map((cell, cellIndex) => (
                     <td
@@ -170,7 +170,7 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/55 p-4 backdrop-blur-[2px] sm:p-6"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-orchard/45 p-4 backdrop-blur-xs sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="report-modal-title"
@@ -181,10 +181,10 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2px] border border-hairline-strong bg-sheet shadow-2xl"
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-md border border-hairline-strong bg-sheet shadow-2xl"
           >
             {/* Reading Sheet Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-hairline bg-paper px-6 py-5 sm:px-9 sm:py-6">
+            <div className="flex items-start justify-between gap-4 border-b border-hairline bg-sunlight px-6 py-5 sm:px-9 sm:py-6">
               <div>
                 <span className="tabular-index text-[11px] font-medium tracking-[0.16em] text-olive uppercase">
                   Chặng {stage.number} · {stage.shortTitle}
@@ -225,14 +225,14 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
             </div>
 
             {/* Reading Sheet Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-paper px-6 py-4 sm:px-9">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-sunlight px-6 py-4 sm:px-9">
               <span className="text-xs text-ink-subtle">
                 Tài liệu gốc: {stage.sourceFile}
               </span>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-sm bg-charcoal px-5 py-2 text-xs font-medium tracking-[0.06em] text-paper uppercase transition-colors hover:bg-olive"
+                className="rounded-sm bg-orchard px-5 py-2 text-xs font-medium tracking-[0.06em] text-sunlight uppercase transition-colors hover:bg-orchard-mid"
               >
                 Đóng
               </button>

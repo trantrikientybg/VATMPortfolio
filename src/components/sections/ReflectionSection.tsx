@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { DigitalSkill, ReflectionData } from '../../data/portfolioData';
+import { FloatingCitrus } from '../FloatingCitrusLayer';
 import { BlurText } from '../ui/BlurText';
 import { Highlighter } from '../ui/Highlighter';
 import { MagicCard } from '../ui/MagicCard';
@@ -38,9 +39,19 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
     <section
       id="nhin-lai"
       aria-labelledby="reflection-heading"
-      className="scroll-mt-20 py-24 sm:py-28"
+      className="relative scroll-mt-20 overflow-x-clip bg-ice-frost py-24 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl space-y-24 px-6 lg:px-8">
+      {/* Subtle cool frosted mint & sunlight ambiance */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 left-[-10%] h-[28rem] w-[28rem] rounded-full blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(206, 238, 198, 0.35) 0%, transparent 72%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl space-y-24 px-6 lg:px-8">
         {/* Section index header */}
         <div>
           <div className="flex items-baseline justify-between gap-4 border-t border-hairline pt-6">
@@ -59,10 +70,14 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
             className="mt-6 font-display text-3xl font-light tracking-[-0.025em] text-ink sm:text-5xl"
           />
 
-          {/* Block 1: Before vs Now — 2 columns separated by a single 1px hairline */}
-          <div className="mt-14 grid grid-cols-1 divide-y divide-hairline border-y border-hairline md:grid-cols-2 md:divide-x md:divide-y-0">
+          {/* Block 1: Before vs Now — Frosted Ice Glass split */}
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Before */}
-            <article className="py-9 md:pr-10 lg:pr-12">
+            <MagicCard
+              className="ice-glass rounded-xl p-8 sm:p-10"
+              gradientColor="rgba(249, 236, 104, 0.14)"
+              gradientSize={280}
+            >
               <div className="flex items-center justify-between text-[11px] tracking-[0.16em] text-ink-subtle uppercase">
                 <span>BEFORE</span>
                 <span>{reflection.firstDay.subtitle}</span>
@@ -86,10 +101,14 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
                   </li>
                 ))}
               </ul>
-            </article>
+            </MagicCard>
 
-            {/* Now — subtly tinted #EFECE2/80 */}
-            <article className="bg-stone/75 px-6 py-9 sm:px-8 md:pl-10 lg:pl-12">
+            {/* Now */}
+            <MagicCard
+              className="ice-glass rounded-xl bg-white/80 p-8 ring-1 ring-olive/15 sm:p-10"
+              gradientColor="rgba(249, 236, 104, 0.18)"
+              gradientSize={280}
+            >
               <div className="flex items-center justify-between text-[11px] tracking-[0.16em] text-olive uppercase">
                 <span className="font-medium">NOW</span>
                 <span>{reflection.presentDay.subtitle}</span>
@@ -113,11 +132,11 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
                   </li>
                 ))}
               </ul>
-            </article>
+            </MagicCard>
           </div>
         </div>
 
-        {/* Block 2: "Dấu ấn học tập" — 3x2 Hairline Grid with whisper-soft MagicCard */}
+        {/* Block 2: "Dấu ấn học tập" — 3x2 Frosted Ice Glass Grid */}
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="font-display text-2xl font-normal text-ink sm:text-3xl">
@@ -128,28 +147,30 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
             </span>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 border-t border-l border-hairline md:grid-cols-2 lg:grid-cols-3">
-            {reflection.digitalSkills.map((skill, index) => (
-              <MagicCard
-                key={skill.id}
-                className="border-r border-b border-hairline bg-paper p-7 transition-colors duration-200 hover:bg-surface/65"
-                gradientColor="rgba(233, 216, 82, 0.13)"
-                gradientSize={240}
-              >
-                <div className="flex items-center justify-between">
-                  {renderSkillIcon(skill.iconKey)}
-                  <span className="tabular-index text-[11px] tracking-[0.14em] text-ink-subtle">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h4 className="mt-5 font-display text-lg font-normal leading-snug text-ink">
-                  {skill.title}
-                </h4>
-                <p className="mt-2.5 text-sm leading-[1.75] text-ink-muted">
-                  {skill.description}
-                </p>
-              </MagicCard>
-            ))}
+          <div className="ice-glass mt-8 overflow-hidden rounded-xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+              {reflection.digitalSkills.map((skill, index) => (
+                <MagicCard
+                  key={skill.id}
+                  className="border-r border-b border-hairline p-7 transition-colors duration-200 hover:bg-white/60"
+                  gradientColor="rgba(249, 236, 104, 0.14)"
+                  gradientSize={240}
+                >
+                  <div className="flex items-center justify-between">
+                    {renderSkillIcon(skill.iconKey)}
+                    <span className="tabular-index text-[11px] tracking-[0.14em] text-ink-subtle">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <h4 className="mt-5 font-display text-lg font-normal leading-snug text-ink">
+                    {skill.title}
+                  </h4>
+                  <p className="mt-2.5 text-sm leading-[1.75] text-ink-muted">
+                    {skill.description}
+                  </p>
+                </MagicCard>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -164,17 +185,17 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
             </span>
           </div>
 
-          <div className="mt-8 overflow-x-auto">
+          <div className="ice-glass mt-8 overflow-x-auto rounded-xl px-6 py-2 sm:px-8">
             <table className="w-full min-w-[600px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-ink/30 text-[11px] font-medium tracking-[0.14em] text-ink-muted uppercase">
-                  <th scope="col" className="py-3.5 pr-6">
+                <tr className="border-b border-ink/25 text-[11px] font-medium tracking-[0.14em] text-ink-muted uppercase">
+                  <th scope="col" className="py-4 pr-6">
                     Công cụ AI
                   </th>
-                  <th scope="col" className="px-6 py-3.5">
+                  <th scope="col" className="px-6 py-4">
                     Vai trò
                   </th>
-                  <th scope="col" className="py-3.5 pl-6">
+                  <th scope="col" className="py-4 pl-6">
                     Ứng dụng nổi bật
                   </th>
                 </tr>
@@ -183,7 +204,7 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
                 {reflection.aiCompanions.map((tool, index) => (
                   <tr
                     key={tool.name}
-                    className="align-top transition-colors duration-200 hover:bg-stone/55"
+                    className="align-top transition-colors duration-200 hover:bg-sunlight/70"
                   >
                     <td className="py-5 pr-6 whitespace-nowrap">
                       <span className="inline-flex items-baseline gap-3">
@@ -208,7 +229,7 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
           </div>
         </div>
 
-        {/* Block 4: "Quá trình hoàn thiện Portfolio" — 2 minimalist columns */}
+        {/* Block 4: "Quá trình hoàn thiện Portfolio" — 2 clean columns */}
         <div>
           <h3 className="font-display text-2xl font-normal text-ink sm:text-3xl">
             {reflection.processTitle}
@@ -240,20 +261,38 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
           </div>
         </div>
 
-        {/* Block 5: Editorial Pull-Quote ("Lời kết") */}
-        <article className="py-10 text-center sm:py-16">
-          <span className="text-[11px] font-medium tracking-[0.2em] text-olive uppercase">
-            {reflection.closingTitle}
-          </span>
-          <blockquote className="mx-auto mt-6 max-w-3xl font-display text-2xl font-light italic leading-[1.55] text-ink sm:text-3xl">
-            &ldquo;Just like a fresh summer breeze, every new experience brings
-            new energy. Mỗi bài học, mỗi thử thách đều là một cơ hội để mình làm
-            mới bản thân và tiến gần hơn đến{' '}
-            <Highlighter color="rgba(233, 216, 82, 0.45)" delay={0.2}>
-              phiên bản tốt nhất
-            </Highlighter>{' '}
-            của chính mình.&rdquo;
-          </blockquote>
+        {/* Block 5: Sunlit Pull-Quote ("Lời kết") with balanced HD Lemon Slice & Ice Cube */}
+        <article className="relative overflow-hidden rounded-2xl border border-white/85 bg-[#FDF5B8]/65 px-7 py-14 text-center shadow-[0_14px_40px_-18px_rgba(76,115,56,0.14)] backdrop-blur-md sm:px-14 sm:py-16 md:px-28">
+          {/* Top-left HD Lemon Slice */}
+          <FloatingCitrus
+            asset="lemon-slice.png"
+            yRange={[12, -14]}
+            rotateRange={[-10, 16]}
+            className="absolute top-4 left-4 z-[5] hidden w-20 opacity-90 md:block lg:top-5 lg:left-6 lg:w-24"
+          />
+
+          {/* Bottom-right HD Ice Cube */}
+          <FloatingCitrus
+            asset="ice-cube.png"
+            yRange={[14, -12]}
+            rotateRange={[8, -10]}
+            className="absolute right-4 bottom-4 z-[5] hidden w-18 opacity-90 md:block lg:right-6 lg:bottom-5 lg:w-22"
+          />
+
+          <div className="relative z-10">
+            <span className="text-[11px] font-medium tracking-[0.2em] text-olive uppercase">
+              {reflection.closingTitle}
+            </span>
+            <blockquote className="mx-auto mt-6 max-w-2xl font-display text-2xl font-light italic leading-[1.55] text-ink sm:text-3xl">
+              &ldquo;Just like a fresh summer breeze, every new experience
+              brings new energy. Mỗi bài học, mỗi thử thách đều là một cơ hội để
+              mình làm mới bản thân và tiến gần hơn đến{' '}
+              <Highlighter color="rgba(255, 255, 255, 0.72)" delay={0.2}>
+                phiên bản tốt nhất
+              </Highlighter>{' '}
+              của chính mình.&rdquo;
+            </blockquote>
+          </div>
         </article>
       </div>
     </section>

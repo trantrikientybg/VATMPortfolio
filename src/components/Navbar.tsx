@@ -42,7 +42,7 @@ export function Navbar({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-paper/85 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-sunlight/82 backdrop-blur-md">
       <nav
         aria-label="Điều hướng chính"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8"
@@ -51,7 +51,7 @@ export function Navbar({
         <a
           href="#mo-dau"
           onClick={(e) => handleLinkClick(e, 'mo-dau')}
-          className="group inline-flex items-center gap-2 py-1 text-ink transition-colors hover:text-olive"
+          className="group inline-flex items-center gap-2 py-1 text-ink transition-colors hover:text-orchard-mid"
         >
           <LemonSliceIcon className="h-4 w-4 text-olive transition-transform duration-300 group-hover:rotate-45" />
           <span className="font-display text-xl font-normal tracking-[-0.02em]">
@@ -59,7 +59,7 @@ export function Navbar({
           </span>
         </a>
 
-        {/* Desktop navigation — quiet typographic links with sliding 1.5px olive underline */}
+        {/* Desktop navigation — quiet typographic links with sliding 1.5px orchard underline */}
         <ul className="hidden items-center gap-7 md:flex">
           {items.map((item) => {
             const isActive = activeSection === item.id;
@@ -122,7 +122,7 @@ export function Navbar({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-hairline bg-paper/98 backdrop-blur-md md:hidden"
+            className="overflow-hidden border-t border-hairline bg-sunlight/96 backdrop-blur-md md:hidden"
           >
             <ul className="mx-auto flex max-w-6xl flex-col divide-y divide-hairline px-6 py-2">
               {items.map((item, index) => {

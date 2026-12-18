@@ -5,37 +5,46 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Quiet-Luxury Citrus Palette */
-  --color-paper: #F7F5EE;
-  --color-stone: #EFECE2;
+  /* Sunlit Editorial Lemon Summer Palette */
+  --color-sunlight: #FFFDF5;
+  --color-mint-cream: #F4FAF0;
+  --color-citrus-cream: #FFFBE6;
+  --color-ice-frost: #F8FCF5;
+  --color-stone: #EFF4E8;
   --color-surface: #FFFFFF;
-  --color-sheet: #FAF8F3;
-  --color-ink: #141A12;
-  --color-ink-muted: #555E50;
-  --color-ink-subtle: #7A8374;
-  --color-olive: #5C7546;
-  --color-olive-dark: #455934;
-  --color-citron: #E9D852;
-  --color-charcoal: #141A12;
-  --color-charcoal-deep: #1C2617;
-  --color-hairline: rgba(20, 26, 18, 0.10);
-  --color-hairline-strong: rgba(20, 26, 18, 0.22);
+  --color-sheet: #FCFBF6;
+
+  /* Fresh Sunlit Forest Ink (replacing dark charcoal) */
+  --color-ink: #182B16;
+  --color-ink-muted: #465B41;
+  --color-ink-subtle: #6D8067;
+
+  /* Orchard Green & Sunlit Citron Accents */
+  --color-orchard: #1F4A23;
+  --color-orchard-mid: #3A6E31;
+  --color-orchard-light: #568C3B;
+  --color-olive: #4C7338;
+  --color-olive-dark: #2F5626;
+  --color-citron: #F9EC68;
+  --color-citron-soft: #FDF5B8;
+
+  /* Quiet Hairlines */
+  --color-hairline: rgba(24, 43, 22, 0.10);
+  --color-hairline-strong: rgba(24, 43, 22, 0.20);
 }
 
 :root {
-  --bg-paper: #F7F5EE;
-  --bg-stone: #EFECE2;
-  --bg-surface: #FFFFFF;
-  --ink-primary: #141A12;
-  --ink-secondary: #555E50;
-  --accent-citron: #E9D852;
-  --accent-olive: #5C7546;
-  --line-hairline: rgba(20, 26, 18, 0.10);
+  --bg-sunlight: #FFFDF5;
+  --ink-primary: #182B16;
+  --ink-secondary: #465B41;
+  --accent-citron: #F9EC68;
+  --accent-olive: #4C7338;
+  --line-hairline: rgba(24, 43, 22, 0.10);
 }
 
 @layer base {
   html {
-    background-color: var(--bg-paper);
+    background-color: var(--bg-sunlight);
     color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -47,7 +56,7 @@
   body {
     min-height: 100vh;
     margin: 0;
-    background-color: var(--bg-paper);
+    background-color: var(--bg-sunlight);
     color: var(--ink-primary);
     line-height: 1.7;
     overflow-x: clip;
@@ -62,14 +71,14 @@
   }
 
   ::selection {
-    background-color: rgba(233, 216, 82, 0.45);
+    background-color: rgba(249, 236, 104, 0.52);
     color: var(--ink-primary);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent-olive);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 3px;
   }
 }
 
@@ -77,9 +86,89 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Frosted Ice Glass surface for Section 4 */
+.ice-glass {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 32px rgba(76, 115, 56, 0.06);
+}
+
+/* Sunlit Water Caustics & Komorebi shimmer (60fps GPU transform/opacity) */
+@keyframes caustic-wave {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(16px, -10px, 0) scale(1.05);
+    opacity: 0.62;
+  }
+}
+
+@keyframes soda-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--bubble-opacity, 0.55);
+  }
+  80% {
+    opacity: var(--bubble-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--bubble-drift, 10px), -105vh, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes fizz-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--burst-x, 12px), -220px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.caustic-shimmer {
+  animation: caustic-wave 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.caustic-shimmer-delayed {
+  animation: caustic-wave 21s ease-in-out 3s infinite reverse;
+  will-change: transform, opacity;
+}
+
+.soda-bubble {
+  animation: soda-rise var(--bubble-duration, 15s) linear var(--bubble-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.fizz-particle {
+  animation: fizz-burst var(--burst-duration, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+
+  .caustic-shimmer,
+  .caustic-shimmer-delayed,
+  .soda-bubble,
+  .fizz-particle {
+    animation: none !important;
   }
 
   *,

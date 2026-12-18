@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { portfolioData, type SectionId } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
+import { SummerAtmosphere } from './components/SummerAtmosphere';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { JourneySection } from './components/sections/JourneySection';
@@ -18,6 +19,7 @@ const SECTION_IDS: SectionId[] = [
 
 export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('mo-dau');
+  const [fizzTrigger, setFizzTrigger] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
 
   // Smooth vertical scroll via Lenis (disabled when prefers-reduced-motion is enabled)
@@ -135,14 +137,20 @@ export function App() {
     }
   }, []);
 
+  const handleStageSwitch = useCallback(() => {
+    setFizzTrigger((prev) => prev + 1);
+  }, []);
+
   return (
-    <div className="relative min-h-screen bg-paper text-ink">
+    <div className="relative min-h-screen bg-sunlight text-ink">
       <a
         href="#mo-dau"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-sm focus:bg-charcoal focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-sm focus:bg-orchard focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-sunlight"
       >
         Chuyển đến nội dung chính
       </a>
+
+      <SummerAtmosphere fizzTrigger={fizzTrigger} />
 
       <Navbar
         brandName={portfolioData.personal.displayName}
@@ -151,7 +159,7 @@ export function App() {
         onNavigate={handleNavigate}
       />
 
-      <main>
+      <main className="relative z-10">
         <HeroSection
           hero={portfolioData.hero}
           personal={portfolioData.personal}
@@ -160,6 +168,7 @@ export function App() {
         <JourneySection
           journey={portfolioData.journey}
           onModalOpenChange={handleModalOpenChange}
+          onStageSwitch={handleStageSwitch}
         />
         <ReflectionSection reflection={portfolioData.reflection} />
       </main>
