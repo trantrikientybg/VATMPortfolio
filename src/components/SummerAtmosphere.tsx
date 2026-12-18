@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { useReducedMotion } from 'motion/react';
 
 interface AmbientBubble {
   id: number;
@@ -37,7 +36,6 @@ interface SummerAtmosphereProps {
 }
 
 export function SummerAtmosphere({ fizzTrigger = 0 }: SummerAtmosphereProps) {
-  const prefersReduced = useReducedMotion();
   const [bursts, setBursts] = useState<BurstParticle[]>([]);
   const lastScrollYRef = useRef(0);
   const lastBurstTimeRef = useRef(0);
@@ -62,15 +60,12 @@ export function SummerAtmosphere({ fizzTrigger = 0 }: SummerAtmosphereProps) {
     }, 2000);
   };
 
-  // Trigger gentle soda fizz burst when user switches learning stage
   useEffect(() => {
-    if (prefersReduced || fizzTrigger === 0) return;
+    if (fizzTrigger === 0) return;
     spawnBurst(9, 'stage');
-  }, [fizzTrigger, prefersReduced]);
+  }, [fizzTrigger]);
 
-  // Trigger subtle effervescent fizz when user scrolls briskly
   useEffect(() => {
-    if (prefersReduced) return;
     const onScroll = () => {
       const y = window.scrollY;
       const delta = Math.abs(y - lastScrollYRef.current);
@@ -81,18 +76,13 @@ export function SummerAtmosphere({ fizzTrigger = 0 }: SummerAtmosphereProps) {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [prefersReduced]);
-
-  if (prefersReduced) {
-    return null;
-  }
+  }, []);
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none"
     >
-      {/* Ambient effervescent soda bubbles rising slowly */}
       {AMBIENT_BUBBLES.map((bubble) => {
         const style = {
           left: bubble.left,
@@ -114,7 +104,6 @@ export function SummerAtmosphere({ fizzTrigger = 0 }: SummerAtmosphereProps) {
         );
       })}
 
-      {/* Interactive soda fizz bursts on stage change / fast scroll */}
       {bursts.map((particle) => {
         const style = {
           left: `${particle.left}%`,

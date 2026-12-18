@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ExternalLink, X } from 'lucide-react';
 import type { JourneyStage, ReportBlock } from '../data/portfolioData';
 
@@ -142,8 +142,6 @@ function renderReportBlock(block: ReportBlock, index: number) {
 }
 
 export function ReportModal({ stage, onClose }: ReportModalProps) {
-  const prefersReduced = useReducedMotion();
-
   useEffect(() => {
     if (!stage) return;
     const previousOverflow = document.body.style.overflow;
@@ -165,7 +163,7 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
     <AnimatePresence>
       {stage && (
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0 }}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
@@ -176,9 +174,9 @@ export function ReportModal({ stage, onClose }: ReportModalProps) {
           aria-labelledby="report-modal-title"
         >
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
             className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-md border border-hairline-strong bg-sheet shadow-2xl"

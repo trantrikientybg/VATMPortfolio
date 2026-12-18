@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll } from 'motion/react';
+import { motion, useScroll } from 'motion/react';
 import { cn } from '../../lib/utils';
 
 interface ScrollProgressProps {
@@ -7,11 +7,6 @@ interface ScrollProgressProps {
 
 export function ScrollProgress({ className }: ScrollProgressProps) {
   const { scrollYProgress } = useScroll();
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return null;
-  }
 
   return (
     <motion.div

@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -17,7 +16,6 @@ interface HeroSectionProps {
 
 export function HeroSection({ hero, personal }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
   const [pointer, setPointer] = useState({ x: 0, y: 0, active: false });
 
   const { scrollYProgress } = useScroll({
@@ -44,7 +42,6 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
   const iceCubeUrl = `${base}images/ice-cube.png`;
 
   const handlePosterMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -84,7 +81,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
 
         {/* Giant Editorial Display Watermark */}
         <motion.div
-          style={prefersReduced ? undefined : { x: watermarkX }}
+          style={{ x: watermarkX }}
           className="absolute top-[16%] left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[17vw] font-light tracking-[-0.04em] text-orchard opacity-[0.042] sm:text-[13vw]"
         >
           LEMON SUMMER
@@ -134,7 +131,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
 
             {/* Author metadata block with 1px botanical olive vertical rule */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.45,
@@ -157,7 +154,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
 
             {/* Hairline divider + Bilingual quote */}
             <motion.figure
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.5,
@@ -177,7 +174,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
 
           {/* Right 5 columns: Multi-Layer 3D Depth-of-Field Poster */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.6,
@@ -191,16 +188,12 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
           >
             {/* Base Poster Frame: hero-lemonade.png */}
             <div
-              style={
-                prefersReduced
-                  ? undefined
-                  : {
-                      transform: `rotateX(${(-pointer.y * 3.5).toFixed(2)}deg) rotateY(${(pointer.x * 3.5).toFixed(2)}deg)`,
-                      transition: pointer.active
-                        ? 'transform 140ms ease-out'
-                        : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-                    }
-              }
+              style={{
+                transform: `rotateX(${(-pointer.y * 3.5).toFixed(2)}deg) rotateY(${(pointer.x * 3.5).toFixed(2)}deg)`,
+                transition: pointer.active
+                  ? 'transform 140ms ease-out'
+                  : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
               className="relative z-10 overflow-hidden rounded-2xl bg-[#E8F1E2] shadow-[0_28px_60px_-20px_rgba(31,74,35,0.24)] ring-1 ring-white/85"
             >
               <div className="aspect-[3/4] w-full overflow-hidden">
@@ -213,16 +206,14 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
               </div>
 
               {/* Subtle sunlight sheen across glass surface */}
-              {!prefersReduced && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-                  style={{
-                    opacity: pointer.active ? 0.45 : 0,
-                    background: `radial-gradient(circle at ${((pointer.x + 1) * 50).toFixed(0)}% ${((pointer.y + 1) * 50).toFixed(0)}%, rgba(255, 253, 245, 0.55) 0%, rgba(249, 236, 104, 0.16) 40%, transparent 72%)`,
-                  }}
-                />
-              )}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                style={{
+                  opacity: pointer.active ? 0.45 : 0,
+                  background: `radial-gradient(circle at ${((pointer.x + 1) * 50).toFixed(0)}% ${((pointer.y + 1) * 50).toFixed(0)}%, rgba(255, 253, 245, 0.55) 0%, rgba(249, 236, 104, 0.16) 40%, transparent 72%)`,
+                }}
+              />
 
               {/* Minimalist frosted-glass caption label */}
               <div className="absolute right-3.5 bottom-3.5 z-10 rounded-full border border-white/90 bg-white/82 px-3.5 py-1 shadow-xs backdrop-blur-md">
@@ -235,29 +226,21 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
             {/* Layer 2 (Mid-foreground 3D Depth): Floating HD Lemon Slice */}
             <motion.div
               aria-hidden="true"
-              style={
-                prefersReduced
-                  ? undefined
-                  : {
-                      y: sliceY,
-                      rotate: sliceRotate,
-                    }
-              }
+              style={{
+                y: sliceY,
+                rotate: sliceRotate,
+              }}
               className="pointer-events-none absolute -top-7 -right-6 z-20 hidden w-24 select-none md:block lg:-right-8 lg:w-28"
             >
               <img
                 src={lemonSliceUrl}
                 alt=""
-                style={
-                  prefersReduced
-                    ? undefined
-                    : {
-                        transform: `translate3d(${(-pointer.x * 10).toFixed(1)}px, ${(-pointer.y * 10).toFixed(1)}px, 0)`,
-                        transition: pointer.active
-                          ? 'transform 160ms ease-out'
-                          : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      }
-                }
+                style={{
+                  transform: `translate3d(${(-pointer.x * 10).toFixed(1)}px, ${(-pointer.y * 10).toFixed(1)}px, 0)`,
+                  transition: pointer.active
+                    ? 'transform 160ms ease-out'
+                    : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
                 className="h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(76,115,56,0.24)]"
               />
             </motion.div>
@@ -265,29 +248,21 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
             {/* Layer 3 (Near-foreground 3D Bokeh Depth): Floating HD Ice Cube */}
             <motion.div
               aria-hidden="true"
-              style={
-                prefersReduced
-                  ? undefined
-                  : {
-                      y: iceY,
-                      rotate: iceRotate,
-                    }
-              }
+              style={{
+                y: iceY,
+                rotate: iceRotate,
+              }}
               className="pointer-events-none absolute -bottom-7 -left-6 z-20 hidden w-20 select-none md:block lg:-left-8 lg:w-24"
             >
               <img
                 src={iceCubeUrl}
                 alt=""
-                style={
-                  prefersReduced
-                    ? undefined
-                    : {
-                        transform: `translate3d(${(pointer.x * 14).toFixed(1)}px, ${(pointer.y * 14).toFixed(1)}px, 0)`,
-                        transition: pointer.active
-                          ? 'transform 160ms ease-out'
-                          : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      }
-                }
+                style={{
+                  transform: `translate3d(${(pointer.x * 14).toFixed(1)}px, ${(pointer.y * 14).toFixed(1)}px, 0)`,
+                  transition: pointer.active
+                    ? 'transform 160ms ease-out'
+                    : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
                 className="h-auto w-full object-contain blur-[0.5px] drop-shadow-[0_18px_26px_rgba(31,74,35,0.20)]"
               />
             </motion.div>

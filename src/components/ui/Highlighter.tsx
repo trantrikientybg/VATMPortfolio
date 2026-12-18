@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { cn } from '../../lib/utils';
 
 interface HighlighterProps {
@@ -17,7 +17,6 @@ export function Highlighter({
 }: HighlighterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-8%' });
-  const prefersReduced = useReducedMotion();
 
   return (
     <span
@@ -26,8 +25,8 @@ export function Highlighter({
     >
       <motion.span
         aria-hidden="true"
-        initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
-        animate={isInView || prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
+        initial={{ scaleX: 0 }}
+        animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
         transition={{
           duration: 0.55,
           delay,

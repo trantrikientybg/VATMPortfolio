@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import type { JourneyData, JourneyStage } from '../../data/portfolioData';
 import { cn } from '../../lib/utils';
@@ -31,7 +31,6 @@ export function JourneySection({
   const [activeIndex, setActiveIndex] = useState(0);
   const [switchCount, setSwitchCount] = useState(0);
   const [modalStage, setModalStage] = useState<JourneyStage | null>(null);
-  const prefersReduced = useReducedMotion();
 
   const activeStage = journey.stages[activeIndex] ?? journey.stages[0];
   const stageTint = STAGE_TINTS[activeIndex % STAGE_TINTS.length];
@@ -172,7 +171,7 @@ export function JourneySection({
               role="tabpanel"
               id={`panel-${activeStage.id}`}
               aria-labelledby={`tab-${activeStage.id}`}
-              initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="rounded-md border border-hairline bg-white/92 p-7 shadow-[0_12px_36px_-18px_rgba(31,74,35,0.12)] backdrop-blur-xs sm:p-10"

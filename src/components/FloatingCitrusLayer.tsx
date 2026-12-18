@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -28,7 +27,6 @@ export function FloatingCitrus({
   bounceKey,
 }: FloatingCitrusProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -52,26 +50,15 @@ export function FloatingCitrus({
       aria-hidden="true"
       className={cn('pointer-events-none select-none', className)}
     >
-      <motion.div
-        style={prefersReduced ? undefined : { y, rotate }}
-        className="will-change-transform"
-      >
+      <motion.div style={{ y, rotate }} className="will-change-transform">
         <motion.img
           key={bounceKey !== undefined ? `bounce-${bounceKey}` : undefined}
           src={src}
           alt=""
           loading="lazy"
           decoding="async"
-          initial={
-            prefersReduced || bounceKey === undefined
-              ? false
-              : { scale: 0.94, rotate: -4 }
-          }
-          animate={
-            prefersReduced || bounceKey === undefined
-              ? undefined
-              : { scale: 1, rotate: 0 }
-          }
+          initial={bounceKey === undefined ? false : { scale: 0.94, rotate: -4 }}
+          animate={bounceKey === undefined ? undefined : { scale: 1, rotate: 0 }}
           transition={{
             type: 'spring',
             stiffness: 260,

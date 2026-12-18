@@ -22,31 +22,17 @@ export function App() {
   const [fizzTrigger, setFizzTrigger] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Smooth vertical scroll via Lenis (disabled when prefers-reduced-motion is enabled)
+  // Smooth vertical scroll via Lenis
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches) {
-      return;
-    }
-
     const lenis = new Lenis({
       autoRaf: true,
       duration: 1.05,
       smoothWheel: true,
-      respectReducedMotion: true,
+      respectReducedMotion: false,
     });
     lenisRef.current = lenis;
 
-    const handleChange = (event: MediaQueryListEvent) => {
-      if (event.matches && lenisRef.current) {
-        lenisRef.current.destroy();
-        lenisRef.current = null;
-      }
-    };
-    mediaQuery.addEventListener('change', handleChange);
-
     return () => {
-      mediaQuery.removeEventListener('change', handleChange);
       lenis.destroy();
       lenisRef.current = null;
     };

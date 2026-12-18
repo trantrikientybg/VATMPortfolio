@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { cn } from '../../lib/utils';
 
 interface BlurTextProps {
@@ -21,16 +21,7 @@ export function BlurText({
   delay = 0,
   stagger = 0.035,
 }: BlurTextProps) {
-  const prefersReduced = useReducedMotion();
   const words = useMemo(() => text.trim().split(/\s+/), [text]);
-
-  if (prefersReduced) {
-    return (
-      <Tag id={id} className={className}>
-        {text}
-      </Tag>
-    );
-  }
 
   return (
     <Tag id={id} className={cn('inline-block', className)}>

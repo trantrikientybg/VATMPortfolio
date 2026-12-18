@@ -29,10 +29,6 @@ export function Magnet({
     const inner = innerRef.current;
     if (!wrapper || !inner || disabled) return undefined;
 
-    const prefersReduced =
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    if (prefersReduced) return undefined;
-
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return;
       const rect = wrapper.getBoundingClientRect();
