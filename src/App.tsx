@@ -4,6 +4,8 @@ import { portfolioData, type SectionId } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { SummerAtmosphere } from './components/SummerAtmosphere';
 import { PaperGrain } from './components/ui/PaperGrain';
+import { LemonadeCraftingRail } from './components/scroll/LemonadeCraftingRail';
+import { MiniLemonadeProgress } from './components/scroll/MiniLemonadeProgress';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { JourneySection } from './components/sections/JourneySection';
@@ -21,6 +23,8 @@ const SECTION_IDS: SectionId[] = [
 export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('mo-dau');
   const [fizzTrigger, setFizzTrigger] = useState(0);
+  const [activeStageIndex, setActiveStageIndex] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   // Smooth vertical scroll via Lenis (disabled when prefers-reduced-motion is enabled)
@@ -130,6 +134,7 @@ export function App() {
   }, []);
 
   const handleModalOpenChange = useCallback((isOpen: boolean) => {
+    setIsModalOpen(isOpen);
     if (!lenisRef.current) return;
     if (isOpen) {
       lenisRef.current.stop();
@@ -138,8 +143,24 @@ export function App() {
     }
   }, []);
 
-  const handleStageSwitch = useCallback(() => {
+  const handleStageSwitch = useCallback((stageIndex: number) => {
+    setActiveStageIndex(stageIndex);
     setFizzTrigger((prev) => prev + 1);
+  }, []);
+
+  const handleScrollToTop = useCallback(() => {
+    setActiveSection('mo-dau');
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: prefersReduced });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    }
   }, []);
 
   return (
@@ -153,6 +174,14 @@ export function App() {
 
       <SummerAtmosphere fizzTrigger={fizzTrigger} />
       <PaperGrain />
+      <LemonadeCraftingRail
+        activeStageIndex={activeStageIndex}
+        stagePulseKey={fizzTrigger}
+      />
+      <MiniLemonadeProgress
+        onScrollToTop={handleScrollToTop}
+        hidden={isModalOpen}
+      />
 
       <Navbar
         brandName={portfolioData.personal.displayName}

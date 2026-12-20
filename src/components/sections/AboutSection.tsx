@@ -153,12 +153,12 @@ export function AboutSection({ about }: AboutSectionProps) {
           }}
         />
 
-        {/* Scroll-rotating HD Lemon Slice tucked cleanly at outer right edge on xl+ */}
+        {/* Scroll-rotating HD Lemon Slice tucked cleanly at bottom-right corner on xl+ */}
         <FloatingCitrus
           asset="lemon-slice.png"
-          yRange={[28, -32]}
+          yRange={[20, -24]}
           rotateRange={[0, 75]}
-          className="absolute top-1/2 -right-12 z-[5] hidden w-36 -translate-y-1/2 opacity-90 xl:block"
+          className="absolute -bottom-10 right-16 z-[5] hidden w-32 opacity-90 xl:block"
           imgClassName="drop-shadow-[0_22px_34px_rgba(16,42,18,0.38)]"
         />
 

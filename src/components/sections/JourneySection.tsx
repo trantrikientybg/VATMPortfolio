@@ -13,7 +13,7 @@ import { ReportModal } from '../ReportModal';
 interface JourneySectionProps {
   journey: JourneyData;
   onModalOpenChange?: (isOpen: boolean) => void;
-  onStageSwitch?: () => void;
+  onStageSwitch?: (stageIndex: number) => void;
 }
 
 const STAGE_TINTS = [
@@ -42,7 +42,7 @@ export function JourneySection({
     if (index === activeIndex) return;
     setActiveIndex(index);
     setSwitchCount((c) => c + 1);
-    onStageSwitch?.();
+    onStageSwitch?.(index);
   };
 
   const openModal = (stage: JourneyStage) => {
