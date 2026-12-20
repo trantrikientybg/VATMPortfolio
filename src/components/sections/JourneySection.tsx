@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { JourneyData, JourneyStage } from '../../data/portfolioData';
 import { cn } from '../../lib/utils';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { SectionStickers } from '../SummerStickersLayer';
 import { BlurText } from '../ui/BlurText';
 import { CitrusGridPattern } from '../ui/CitrusGridPattern';
 import { CitrusRipple } from '../ui/CitrusRipple';
@@ -73,8 +74,9 @@ export function JourneySection({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
       >
-        <CitrusGridPattern width={48} height={48} numSquares={22} maxOpacity={0.22} />
+        <CitrusGridPattern width={48} height={48} numSquares={24} maxOpacity={0.34} />
       </div>
+      <SectionStickers section="journey" />
 
       {/* Subtle per-stage sunlit accent shift */}
       <div
@@ -191,7 +193,7 @@ export function JourneySection({
               initial={prefersReduced ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 rounded-md border border-hairline bg-white/92 p-7 shadow-[0_12px_36px_-18px_rgba(31,74,35,0.12)] backdrop-blur-xs sm:p-10"
+              className="relative z-10 rounded-md border border-[#3E632C]/16 bg-[#FFFDF6]/94 p-7 shadow-[0_14px_38px_-16px_rgba(31,74,35,0.14)] backdrop-blur-md sm:p-10"
             >
               {/* Dossier meta row */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-5">

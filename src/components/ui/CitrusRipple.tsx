@@ -17,7 +17,7 @@ interface CitrusRippleProps {
 export const CitrusRipple = memo(function CitrusRipple({
   pulseKey = 0,
   mainCircleSize = 340,
-  mainCircleOpacity = 0.28,
+  mainCircleOpacity = 0.34,
   numCircles = 6,
   className,
 }: CitrusRippleProps) {
@@ -53,7 +53,7 @@ export const CitrusRipple = memo(function CitrusRipple({
           <div
             key={i}
             style={style}
-            className="citrus-ripple-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-olive/22 bg-citron/8"
+            className="citrus-ripple-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-olive/28 bg-citron/12"
           />
         );
       })}
@@ -65,7 +65,7 @@ export const CitrusRipple = memo(function CitrusRipple({
           initial={{ scale: 0.78, opacity: 0.48 }}
           animate={{ scale: 1.32, opacity: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-1/2 left-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-olive/35 bg-citron/14 will-change-transform"
+          className="absolute top-1/2 left-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-olive/42 bg-citron/18 will-change-transform"
         />
       )}
     </div>

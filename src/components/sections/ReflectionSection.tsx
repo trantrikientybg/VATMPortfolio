@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { DigitalSkill, ReflectionData } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { SectionStickers } from '../SummerStickersLayer';
 import { BlurText } from '../ui/BlurText';
 import { Highlighter } from '../ui/Highlighter';
 import { MagicCard } from '../ui/MagicCard';
@@ -76,19 +77,21 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
             lineColor="#789B55"
             accentColor="#B9D9A7"
             spacing={16}
-            lineWidth={1.1}
+            lineWidth={1.25}
             rotation={-12}
             amplitude={26}
             scale={1.15}
             twist={0.85}
             speed={0.35}
             fade={0.35}
-            opacity={0.2}
+            opacity={0.32}
             lightMode={true}
             dpr={1.5}
           />
         </div>
       </div>
+
+      <SectionStickers section="reflection" />
 
       {/* Subtle cool frosted mint & sunlight ambiance */}
       <div

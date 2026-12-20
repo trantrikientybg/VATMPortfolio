@@ -27,7 +27,7 @@ export const CitrusGridPattern = memo(function CitrusGridPattern({
   width = 48,
   height = 48,
   numSquares = 22,
-  maxOpacity = 0.22,
+  maxOpacity = 0.34,
   duration = 4.5,
   repeatDelay = 1.2,
 }: CitrusGridPatternProps) {
@@ -127,7 +127,7 @@ export const CitrusGridPattern = memo(function CitrusGridPattern({
           <path
             d={`M.5 ${height}V.5H${width}`}
             fill="none"
-            stroke="rgba(76, 115, 56, 0.10)"
+            stroke="rgba(70, 107, 52, 0.16)"
             strokeWidth="1"
           />
         </pattern>
@@ -142,8 +142,8 @@ export const CitrusGridPattern = memo(function CitrusGridPattern({
               height={height - 1}
               x={squareX * width + 1}
               y={squareY * height + 1}
-              fill="#F7E96B"
-              fillOpacity={0.14}
+              fill="#F3DF58"
+              fillOpacity={0.22}
               strokeWidth="0"
             />
           ) : (
@@ -164,7 +164,7 @@ export const CitrusGridPattern = memo(function CitrusGridPattern({
               height={height - 1}
               x={squareX * width + 1}
               y={squareY * height + 1}
-              fill="#F7E96B"
+              fill="#F3DF58"
               strokeWidth="0"
             />
           )

@@ -13,6 +13,7 @@ import { Highlighter } from '../ui/Highlighter';
 import { KomorebiShadows } from '../ui/KomorebiShadows';
 import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
 import { SunlitSideRays } from '../ui/SunlitSideRays';
+import { SectionStickers } from '../SummerStickersLayer';
 
 interface HeroSectionProps {
   hero: HeroData;
@@ -106,6 +107,8 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
           LEMON SUMMER
         </motion.div>
       </div>
+
+      <SectionStickers section="hero" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
         {/* Top architectural index bar */}

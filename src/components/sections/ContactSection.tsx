@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import type { ContactData, PersonalInfo } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { SectionStickers } from '../SummerStickersLayer';
 import { LemonGrainient } from '../ui/LemonGrainient';
 import { Magnet } from '../ui/Magnet';
 import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
@@ -66,10 +67,12 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 76% at 50% 48%, rgba(20, 52, 23, 0.46) 0%, rgba(20, 52, 23, 0.16) 68%, transparent 100%)',
+              'radial-gradient(ellipse 68% 76% at 50% 48%, rgba(18, 46, 20, 0.50) 0%, rgba(18, 46, 20, 0.18) 68%, transparent 100%)',
           }}
         />
       </div>
+
+      <SectionStickers section="contact" />
 
       {/* Framing HD Lemon Splash (left) & HD Ice Cube (right) in safe outer margins */}
       <FloatingCitrus
@@ -94,10 +97,10 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
 
         {/* Bilingual quote */}
         <figure className="mx-auto mt-8 max-w-2xl">
-          <blockquote className="font-display text-lg font-light italic leading-relaxed text-sunlight/95 sm:text-xl">
+          <blockquote className="font-display text-lg font-light italic leading-relaxed text-white/95 sm:text-xl">
             &ldquo;{contact.quote.en}&rdquo;
           </blockquote>
-          <figcaption className="mt-2.5 text-sm text-sunlight/80">
+          <figcaption className="mt-2.5 text-sm text-white/88">
             Tạm dịch: {contact.quote.vi}
           </figcaption>
         </figure>
@@ -153,7 +156,7 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
 
         {/* Refined footer line */}
         <div className="mx-auto mt-12 max-w-2xl border-t border-white/25 pt-7">
-          <p className="tabular-index text-xs leading-relaxed text-sunlight/80">
+          <p className="tabular-index text-xs leading-relaxed text-white/86">
             {contact.footerLine}
           </p>
         </div>

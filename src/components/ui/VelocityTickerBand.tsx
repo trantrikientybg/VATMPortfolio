@@ -224,12 +224,12 @@ export const VelocityTickerBand = memo(function VelocityTickerBand() {
       >
         <ScrollVelocityContainer className="space-y-2">
           <ScrollVelocityRow baseVelocity={2.4} direction={1}>
-            <span className="pr-2 font-display text-xl font-light tracking-[0.14em] text-orchard opacity-[0.24] sm:text-2xl md:text-[1.75rem]">
+            <span className="pr-2 font-display text-xl font-light tracking-[0.14em] text-[#3F5E2E] opacity-[0.34] sm:text-2xl md:text-[1.75rem]">
               {ROW_TOP}
             </span>
           </ScrollVelocityRow>
           <ScrollVelocityRow baseVelocity={2.1} direction={-1}>
-            <span className="pr-2 font-display text-lg font-light italic tracking-[0.14em] text-olive opacity-[0.20] sm:text-xl md:text-2xl">
+            <span className="pr-2 font-display text-lg font-light italic tracking-[0.14em] text-[#3E632C] opacity-[0.28] sm:text-xl md:text-2xl">
               {ROW_BOTTOM}
             </span>
           </ScrollVelocityRow>

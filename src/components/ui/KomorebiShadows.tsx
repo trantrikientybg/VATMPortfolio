@@ -24,7 +24,7 @@ export const KomorebiShadows = memo(function KomorebiShadows({
         )}
       >
         {/* Warm sunlit mottling filtering through orchard canopy */}
-        <div className="komorebi-sway absolute -top-20 -left-16 h-[24rem] w-[30rem] origin-top-left opacity-[0.09] blur-[18px]">
+        <div className="komorebi-sway absolute -top-20 -left-16 h-[24rem] w-[30rem] origin-top-left opacity-[0.14] blur-[18px]">
           <svg
             viewBox="0 0 420 340"
             className="h-full w-full"
@@ -41,7 +41,7 @@ export const KomorebiShadows = memo(function KomorebiShadows({
           </svg>
         </div>
 
-        <div className="komorebi-sway-alt absolute -right-24 -bottom-20 h-[22rem] w-[28rem] origin-bottom-right opacity-[0.08] blur-[20px]">
+        <div className="komorebi-sway-alt absolute -right-24 -bottom-20 h-[22rem] w-[28rem] origin-bottom-right opacity-[0.12] blur-[20px]">
           <svg
             viewBox="0 0 380 300"
             className="h-full w-full"
@@ -69,7 +69,7 @@ export const KomorebiShadows = memo(function KomorebiShadows({
       )}
     >
       {/* Upper-left lemon branch silhouette cast across sunlit paper */}
-      <div className="komorebi-sway absolute -top-14 -left-16 h-[28rem] w-[34rem] origin-top-left opacity-[0.075] blur-[18px]">
+      <div className="komorebi-sway absolute -top-14 -left-16 h-[28rem] w-[34rem] origin-top-left opacity-[0.13] blur-[18px]">
         <svg
           viewBox="0 0 480 380"
           className="h-full w-full"
@@ -95,7 +95,7 @@ export const KomorebiShadows = memo(function KomorebiShadows({
       </div>
 
       {/* Subtle lower-left breeze cluster */}
-      <div className="komorebi-sway-alt absolute bottom-[8%] -left-20 h-[20rem] w-[24rem] origin-left opacity-[0.06] blur-[18px]">
+      <div className="komorebi-sway-alt absolute bottom-[8%] -left-20 h-[20rem] w-[24rem] origin-left opacity-[0.11] blur-[18px]">
         <svg
           viewBox="0 0 320 260"
           className="h-full w-full"
@@ -111,7 +111,7 @@ export const KomorebiShadows = memo(function KomorebiShadows({
       </div>
 
       {/* Soft far-right sunlit foliage tip */}
-      <div className="komorebi-sway absolute top-[32%] -right-24 hidden h-[22rem] w-[22rem] origin-right opacity-[0.065] blur-[18px] lg:block">
+      <div className="komorebi-sway absolute top-[32%] -right-24 hidden h-[22rem] w-[22rem] origin-right opacity-[0.12] blur-[18px] lg:block">
         <svg
           viewBox="0 0 300 300"
           className="h-full w-full"

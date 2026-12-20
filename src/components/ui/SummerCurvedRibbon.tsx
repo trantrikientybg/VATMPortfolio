@@ -83,7 +83,7 @@ export const SummerCurvedRibbon = memo(function SummerCurvedRibbon({
   direction = 'left',
   interactive = true,
   pauseOnHover = false,
-  color = '#4C7338',
+  color = '#3E632C',
   edgeFade = 0.16,
   fontSize = 46,
   fontWeight = 300,
@@ -351,7 +351,7 @@ export const SummerCurvedRibbon = memo(function SummerCurvedRibbon({
     >
       <svg
         ref={svgRef}
-        className="block h-full w-full overflow-visible uppercase opacity-[0.48]"
+        className="block h-full w-full overflow-visible uppercase opacity-[0.58]"
         viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
         preserveAspectRatio="xMidYMid slice"
         style={{
@@ -400,7 +400,7 @@ export const SummerCurvedRibbon = memo(function SummerCurvedRibbon({
               xmlSpace="preserve"
               fill="none"
               stroke={color}
-              strokeWidth={fontSize * 0.036}
+              strokeWidth={fontSize * 0.04}
               strokeLinejoin="round"
               mask={`url(#${maskId})`}
             >

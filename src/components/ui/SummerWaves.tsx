@@ -861,7 +861,7 @@ export const SummerWaves = memo(function SummerWaves({
           'pointer-events-none absolute inset-0 overflow-hidden select-none',
           className
         )}
-        style={{ backgroundColor, opacity: 0.22, ...style }}
+        style={{ backgroundColor, opacity: 0.32, ...style }}
       >
         <svg
           viewBox="0 0 1440 900"

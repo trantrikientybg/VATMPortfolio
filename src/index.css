@@ -14,32 +14,32 @@
   --color-surface: #FFFFFF;
   --color-sheet: #FCFBF6;
 
-  /* Fresh Sunlit Forest Ink (replacing dark charcoal) */
-  --color-ink: #182B16;
-  --color-ink-muted: #465B41;
-  --color-ink-subtle: #6D8067;
+  /* Fresh Sunlit Forest Ink (high-contrast WCAG AA over sunlit patterns) */
+  --color-ink: #14210F;
+  --color-ink-muted: #3B4C33;
+  --color-ink-subtle: #4E6146;
 
   /* Orchard Green & Sunlit Citron Accents */
   --color-orchard: #1F4A23;
   --color-orchard-mid: #3A6E31;
   --color-orchard-light: #568C3B;
-  --color-olive: #4C7338;
-  --color-olive-dark: #2F5626;
+  --color-olive: #3E632C;
+  --color-olive-dark: #294A1E;
   --color-citron: #F9EC68;
   --color-citron-soft: #FDF5B8;
 
-  /* Quiet Hairlines */
-  --color-hairline: rgba(24, 43, 22, 0.10);
-  --color-hairline-strong: rgba(24, 43, 22, 0.20);
+  /* Crisp Quiet Hairlines */
+  --color-hairline: rgba(20, 33, 15, 0.13);
+  --color-hairline-strong: rgba(20, 33, 15, 0.24);
 }
 
 :root {
   --bg-sunlight: #FFFDF5;
-  --ink-primary: #182B16;
-  --ink-secondary: #465B41;
+  --ink-primary: #14210F;
+  --ink-secondary: #3B4C33;
   --accent-citron: #F9EC68;
-  --accent-olive: #4C7338;
-  --line-hairline: rgba(24, 43, 22, 0.10);
+  --accent-olive: #3E632C;
+  --line-hairline: rgba(20, 33, 15, 0.13);
 }
 
 @layer base {
@@ -86,13 +86,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Frosted Ice Glass surface for Section 4 */
+/* Frosted Ice Glass surface for Section 4 (crisp over boosted SummerWaves) */
 .ice-glass {
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 253, 246, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 32px rgba(76, 115, 56, 0.06);
+  border: 1px solid rgba(62, 99, 44, 0.14);
+  box-shadow: 0 10px 34px rgba(31, 74, 35, 0.08);
 }
 
 /* Sunlit Water Caustics & Komorebi shimmer (60fps GPU transform/opacity) */

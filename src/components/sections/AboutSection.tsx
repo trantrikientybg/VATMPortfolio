@@ -1,5 +1,6 @@
 import type { AboutData } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { SectionStickers } from '../SummerStickersLayer';
 import { BlurText } from '../ui/BlurText';
 import { BotanicalDotPattern } from '../ui/BotanicalDotPattern';
 import { BotanicalTopography } from '../ui/BotanicalTopography';
@@ -25,8 +26,9 @@ export function AboutSection({ about }: AboutSectionProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
         >
-          <BotanicalDotPattern color="#4C7338" opacity={0.2} spacing={24} radius={1.25} />
+          <BotanicalDotPattern color="#466B34" opacity={0.26} spacing={24} radius={1.35} />
         </div>
+        <SectionStickers section="about" />
         <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
         {/* Section index header */}
         <div className="flex items-baseline justify-between gap-4 border-t border-hairline pt-6">
@@ -149,7 +151,7 @@ export function AboutSection({ about }: AboutSectionProps) {
         />
 
         {/* Organic topographic contour lines & filtered orchard light */}
-        <BotanicalTopography className="opacity-[0.22]" />
+        <BotanicalTopography className="opacity-[0.30]" />
         <KomorebiShadows variant="mission" />
 
         {/* Diagonal warm sunbeam glow (#F9EC68/20) */}
@@ -178,25 +180,25 @@ export function AboutSection({ about }: AboutSectionProps) {
               <span className="text-[11px] font-medium tracking-[0.18em] text-citron uppercase">
                 {about.missionTitle}
               </span>
-              <p className="mt-5 font-display text-2xl font-light leading-relaxed text-sunlight sm:text-[1.7rem]">
+              <p className="mt-5 font-display text-2xl font-light leading-relaxed text-white sm:text-[1.7rem]">
                 {about.missionIntro}
               </p>
             </div>
 
-            {/* Right 2x2 hairline grid in crisp warm ivory/20 */}
-            <div className="grid grid-cols-1 border-t border-white/20 sm:grid-cols-2 lg:col-span-7">
+            {/* Right 2x2 hairline grid in crisp warm ivory/24 */}
+            <div className="grid grid-cols-1 border-t border-white/24 sm:grid-cols-2 lg:col-span-7">
               {about.missionPoints.map((point, index) => (
                 <div
                   key={index}
                   className={[
-                    'border-b border-white/20 py-6',
+                    'border-b border-white/24 py-6',
                     index % 2 === 0 ? 'sm:border-r sm:pr-7' : 'sm:pl-7',
                   ].join(' ')}
                 >
                   <span className="tabular-index text-xs font-medium tracking-[0.14em] text-citron">
                     0{index + 1}
                   </span>
-                  <p className="mt-3 text-[15px] leading-relaxed text-sunlight/92">
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/92">
                     {point}
                   </p>
                 </div>
