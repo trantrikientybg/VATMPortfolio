@@ -11,6 +11,7 @@ import { FloatingCitrus } from '../FloatingCitrusLayer';
 import { BlurText } from '../ui/BlurText';
 import { Highlighter } from '../ui/Highlighter';
 import { MagicCard } from '../ui/MagicCard';
+import { SummerWaves } from '../ui/SummerWaves';
 
 interface ReflectionSectionProps {
   reflection: ReflectionData;
@@ -41,6 +42,30 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
       aria-labelledby="reflection-heading"
       className="relative scroll-mt-20 overflow-x-clip bg-ice-frost py-24 sm:py-28"
     >
+      {/* Sticky WebGL2 viewport-sized SummerWaves spanning all 5 blocks at 60 FPS */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      >
+        <div className="sticky top-0 h-screen w-full overflow-hidden">
+          <SummerWaves
+            lineColor="#789B55"
+            accentColor="#B9D9A7"
+            spacing={16}
+            lineWidth={1.1}
+            rotation={-12}
+            amplitude={26}
+            scale={1.15}
+            twist={0.85}
+            speed={0.35}
+            fade={0.35}
+            opacity={0.2}
+            lightMode={true}
+            dpr={1.5}
+          />
+        </div>
+      </div>
+
       {/* Subtle cool frosted mint & sunlight ambiance */}
       <div
         aria-hidden="true"

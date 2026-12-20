@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import { portfolioData, type SectionId } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { SummerAtmosphere } from './components/SummerAtmosphere';
+import { PaperGrain } from './components/ui/PaperGrain';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { JourneySection } from './components/sections/JourneySection';
@@ -151,6 +152,7 @@ export function App() {
       </a>
 
       <SummerAtmosphere fizzTrigger={fizzTrigger} />
+      <PaperGrain />
 
       <Navbar
         brandName={portfolioData.personal.displayName}

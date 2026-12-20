@@ -5,6 +5,8 @@ import type { JourneyData, JourneyStage } from '../../data/portfolioData';
 import { cn } from '../../lib/utils';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
 import { BlurText } from '../ui/BlurText';
+import { CitrusGridPattern } from '../ui/CitrusGridPattern';
+import { CitrusRipple } from '../ui/CitrusRipple';
 import { Magnet } from '../ui/Magnet';
 import { ReportModal } from '../ReportModal';
 
@@ -66,6 +68,14 @@ export function JourneySection({
       aria-labelledby="journey-heading"
       className="relative scroll-mt-20 overflow-x-clip bg-citrus-cream py-24 sm:py-28"
     >
+      {/* Architectural notebook grid with soft citron accent cells */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        <CitrusGridPattern width={48} height={48} numSquares={22} maxOpacity={0.22} />
+      </div>
+
       {/* Subtle per-stage sunlit accent shift */}
       <div
         aria-hidden="true"
@@ -165,8 +175,14 @@ export function JourneySection({
             })}
           </div>
 
-          {/* Right 8 columns: Crisp sunlit architectural dossier sheet */}
-          <div className="lg:col-span-8">
+          {/* Right 8 columns: Crisp sunlit architectural dossier sheet with reactive citrus ripple */}
+          <div className="relative lg:col-span-8">
+            <CitrusRipple
+              pulseKey={switchCount}
+              mainCircleSize={340}
+              numCircles={6}
+              className="-inset-x-20 -inset-y-16 z-0 sm:-inset-x-24 sm:-inset-y-20"
+            />
             <motion.article
               key={activeStage.id}
               role="tabpanel"
@@ -175,7 +191,7 @@ export function JourneySection({
               initial={prefersReduced ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-md border border-hairline bg-white/92 p-7 shadow-[0_12px_36px_-18px_rgba(31,74,35,0.12)] backdrop-blur-xs sm:p-10"
+              className="relative z-10 rounded-md border border-hairline bg-white/92 p-7 shadow-[0_12px_36px_-18px_rgba(31,74,35,0.12)] backdrop-blur-xs sm:p-10"
             >
               {/* Dossier meta row */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-5">

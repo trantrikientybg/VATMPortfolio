@@ -9,6 +9,8 @@ import {
 import type { HeroData, PersonalInfo } from '../../data/portfolioData';
 import { BlurText } from '../ui/BlurText';
 import { Highlighter } from '../ui/Highlighter';
+import { KomorebiShadows } from '../ui/KomorebiShadows';
+import { SunlitSideRays } from '../ui/SunlitSideRays';
 
 interface HeroSectionProps {
   hero: HeroData;
@@ -62,23 +64,35 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
       aria-labelledby="hero-heading"
       className="relative scroll-mt-20 overflow-x-clip bg-gradient-to-b from-[#FFFDF5] via-[#FFFDF5] to-[#F4FAF0] pt-22 pb-16 sm:pt-24 sm:pb-20 lg:flex lg:min-h-[calc(100vh-0.5rem)] lg:flex-col lg:justify-center lg:pt-20 lg:pb-16"
     >
-      {/* Morning Sunlight Pool & Water Caustics shimmer */}
+      {/* Morning Sunlight Pool, WebGL2 Sun Rays & Komorebi foliage shadows */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       >
+        <SunlitSideRays
+          origin="top-right"
+          rayColor1="#F9EC68"
+          rayColor2="#B9D9A7"
+          blend={0.45}
+          lightMode={true}
+          opacity={0.38}
+          dust={0.35}
+          maxDevicePixelRatio={1.5}
+          className="opacity-70 md:opacity-100"
+        />
+        <KomorebiShadows variant="hero" />
         <div
           className="caustic-shimmer absolute -top-24 right-[-6%] h-[36rem] w-[36rem] rounded-full blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(255, 243, 161, 0.48) 0%, rgba(249, 236, 104, 0.16) 52%, transparent 74%)',
+              'radial-gradient(circle, rgba(255, 243, 161, 0.44) 0%, rgba(249, 236, 104, 0.14) 52%, transparent 74%)',
           }}
         />
         <div
           className="caustic-shimmer-delayed absolute bottom-0 left-[-8%] h-[26rem] w-[26rem] rounded-full blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(210, 238, 195, 0.34) 0%, transparent 72%)',
+              'radial-gradient(circle, rgba(210, 238, 195, 0.32) 0%, transparent 72%)',
           }}
         />
 

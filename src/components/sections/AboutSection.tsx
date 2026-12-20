@@ -1,6 +1,9 @@
 import type { AboutData } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
 import { BlurText } from '../ui/BlurText';
+import { BotanicalDotPattern } from '../ui/BotanicalDotPattern';
+import { BotanicalTopography } from '../ui/BotanicalTopography';
+import { KomorebiShadows } from '../ui/KomorebiShadows';
 
 interface AboutSectionProps {
   about: AboutData;
@@ -15,8 +18,15 @@ export function AboutSection({ about }: AboutSectionProps) {
       aria-labelledby="about-heading"
       className="relative scroll-mt-20 bg-mint-cream"
     >
-      {/* Main editorial sheet on Crisp Mint Cream (#F4FAF0) */}
-      <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
+      {/* Main editorial sheet on Crisp Mint Cream (#F4FAF0) with botanical dot grid */}
+      <div className="relative overflow-x-clip">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+        >
+          <BotanicalDotPattern color="#4C7338" opacity={0.2} spacing={24} radius={1.25} />
+        </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
         {/* Section index header */}
         <div className="flex items-baseline justify-between gap-4 border-t border-hairline pt-6">
           <span className="tabular-index text-xs tracking-[0.16em] text-olive">
@@ -116,6 +126,7 @@ export function AboutSection({ about }: AboutSectionProps) {
                 ))}
               </ol>
             </div>
+            </div>
           </div>
         </div>
       </div>
@@ -128,6 +139,10 @@ export function AboutSection({ about }: AboutSectionProps) {
             'linear-gradient(135deg, #1F4A23 0%, #3A6E31 60%, #568C3B 100%)',
         }}
       >
+        {/* Organic topographic contour lines & filtered orchard light */}
+        <BotanicalTopography className="opacity-[0.22]" />
+        <KomorebiShadows variant="mission" />
+
         {/* Diagonal warm sunbeam glow (#F9EC68/20) */}
         <div
           aria-hidden="true"

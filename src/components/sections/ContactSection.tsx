@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import type { ContactData, PersonalInfo } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { LemonGrainient } from '../ui/LemonGrainient';
 import { Magnet } from '../ui/Magnet';
 
 interface ContactSectionProps {
@@ -19,16 +20,36 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
           'linear-gradient(135deg, #1D4520 0%, #3E7531 56%, #6A9B40 100%)',
       }}
     >
+      {/* WebGL2 silky OKLab orchard-to-citron gradient backdrop */}
+      <LemonGrainient
+        colors={['#1D4520', '#2E5D28', '#3E7531', '#6A9B40', '#C9D65B']}
+        angle={135}
+        speed={0.45}
+        flow={0.65}
+        scale={1.2}
+        softness={0.9}
+        silk={0.25}
+        grainAmount={0.045}
+        grainSize={1.2}
+        grainAnimated={false}
+        interactive={true}
+        stir={0.7}
+        clickSwirl={true}
+        lightMode={false}
+        dpr={1.5}
+        className="z-0"
+      />
+
       {/* Top-right sunlit lemon garden glow (#F7E96B/35) + water caustics shimmer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
       >
         <div
           className="caustic-shimmer absolute -top-28 -right-20 h-[34rem] w-[34rem] rounded-full blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(247, 233, 107, 0.36) 0%, rgba(249, 236, 104, 0.12) 52%, transparent 74%)',
+              'radial-gradient(circle, rgba(247, 233, 107, 0.32) 0%, rgba(249, 236, 104, 0.10) 52%, transparent 74%)',
           }}
         />
         {/* Gentle deep-orchard contrast veil behind center copy for crisp WCAG AA legibility */}
@@ -36,7 +57,7 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 76% at 50% 48%, rgba(20, 52, 23, 0.42) 0%, rgba(20, 52, 23, 0.14) 68%, transparent 100%)',
+              'radial-gradient(ellipse 68% 76% at 50% 48%, rgba(20, 52, 23, 0.46) 0%, rgba(20, 52, 23, 0.16) 68%, transparent 100%)',
           }}
         />
       </div>
