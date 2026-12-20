@@ -1,6 +1,11 @@
 import type { AboutData } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { SectionStickers } from '../SummerStickersLayer';
 import { BlurText } from '../ui/BlurText';
+import { BotanicalDotPattern } from '../ui/BotanicalDotPattern';
+import { BotanicalTopography } from '../ui/BotanicalTopography';
+import { KomorebiShadows } from '../ui/KomorebiShadows';
+import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
 
 interface AboutSectionProps {
   about: AboutData;
@@ -15,8 +20,16 @@ export function AboutSection({ about }: AboutSectionProps) {
       aria-labelledby="about-heading"
       className="relative scroll-mt-20 bg-mint-cream"
     >
-      {/* Main editorial sheet on Crisp Mint Cream (#F4FAF0) */}
-      <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
+      {/* Main editorial sheet on Crisp Mint Cream (#F4FAF0) with botanical dot grid */}
+      <div className="relative overflow-x-clip">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+        >
+          <BotanicalDotPattern color="#466B34" opacity={0.26} spacing={24} radius={1.35} />
+        </div>
+        <SectionStickers section="about" />
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
         {/* Section index header */}
         <div className="flex items-baseline justify-between gap-4 border-t border-hairline pt-6">
           <span className="tabular-index text-xs tracking-[0.16em] text-olive">
@@ -116,6 +129,7 @@ export function AboutSection({ about }: AboutSectionProps) {
                 ))}
               </ol>
             </div>
+            </div>
           </div>
         </div>
       </div>
@@ -128,6 +142,18 @@ export function AboutSection({ about }: AboutSectionProps) {
             'linear-gradient(135deg, #1F4A23 0%, #3A6E31 60%, #568C3B 100%)',
         }}
       >
+        {/* Seamless top organic wave carving Mission gradient with #F4FAF0 */}
+        <OrganicSectionDivider
+          position="top"
+          fill="#F4FAF0"
+          variant="sway"
+          className="absolute inset-x-0 top-0 z-[6] -mt-px"
+        />
+
+        {/* Organic topographic contour lines & filtered orchard light */}
+        <BotanicalTopography className="opacity-[0.30]" />
+        <KomorebiShadows variant="mission" />
+
         {/* Diagonal warm sunbeam glow (#F9EC68/20) */}
         <div
           aria-hidden="true"
@@ -138,41 +164,41 @@ export function AboutSection({ about }: AboutSectionProps) {
           }}
         />
 
-        {/* Scroll-rotating HD Lemon Slice tucked cleanly at outer right edge on xl+ */}
+        {/* Scroll-rotating HD Lemon Slice tucked cleanly above bottom wave on xl+ */}
         <FloatingCitrus
           asset="lemon-slice.png"
-          yRange={[28, -32]}
+          yRange={[20, -24]}
           rotateRange={[0, 75]}
-          className="absolute top-1/2 -right-12 z-[5] hidden w-36 -translate-y-1/2 opacity-90 xl:block"
+          className="absolute right-16 bottom-2 z-[5] hidden w-28 opacity-90 xl:block"
           imgClassName="drop-shadow-[0_22px_34px_rgba(16,42,18,0.38)]"
         />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left mission narrative */}
             <div className="lg:col-span-5">
               <span className="text-[11px] font-medium tracking-[0.18em] text-citron uppercase">
                 {about.missionTitle}
               </span>
-              <p className="mt-5 font-display text-2xl font-light leading-relaxed text-sunlight sm:text-[1.7rem]">
+              <p className="mt-5 font-display text-2xl font-light leading-relaxed text-white sm:text-[1.7rem]">
                 {about.missionIntro}
               </p>
             </div>
 
-            {/* Right 2x2 hairline grid in crisp warm ivory/20 */}
-            <div className="grid grid-cols-1 border-t border-white/20 sm:grid-cols-2 lg:col-span-7">
+            {/* Right 2x2 hairline grid in crisp warm ivory/24 */}
+            <div className="grid grid-cols-1 border-t border-white/24 sm:grid-cols-2 lg:col-span-7">
               {about.missionPoints.map((point, index) => (
                 <div
                   key={index}
                   className={[
-                    'border-b border-white/20 py-6',
+                    'border-b border-white/24 py-6',
                     index % 2 === 0 ? 'sm:border-r sm:pr-7' : 'sm:pl-7',
                   ].join(' ')}
                 >
                   <span className="tabular-index text-xs font-medium tracking-[0.14em] text-citron">
                     0{index + 1}
                   </span>
-                  <p className="mt-3 text-[15px] leading-relaxed text-sunlight/92">
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/92">
                     {point}
                   </p>
                 </div>
@@ -180,6 +206,15 @@ export function AboutSection({ about }: AboutSectionProps) {
             </div>
           </div>
         </div>
+
+        {/* Seamless bottom organic wave carving Mission gradient into Citrus Cream (#FFFBE6) */}
+        <OrganicSectionDivider
+          position="bottom"
+          fill="#FFFBE6"
+          variant="gentle"
+          flipX
+          className="absolute inset-x-0 bottom-0 z-[6] -mb-px"
+        />
       </div>
     </section>
   );

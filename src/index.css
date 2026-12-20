@@ -14,32 +14,32 @@
   --color-surface: #FFFFFF;
   --color-sheet: #FCFBF6;
 
-  /* Fresh Sunlit Forest Ink (replacing dark charcoal) */
-  --color-ink: #182B16;
-  --color-ink-muted: #465B41;
-  --color-ink-subtle: #6D8067;
+  /* Fresh Sunlit Forest Ink (high-contrast WCAG AA over sunlit patterns) */
+  --color-ink: #14210F;
+  --color-ink-muted: #3B4C33;
+  --color-ink-subtle: #4E6146;
 
   /* Orchard Green & Sunlit Citron Accents */
   --color-orchard: #1F4A23;
   --color-orchard-mid: #3A6E31;
   --color-orchard-light: #568C3B;
-  --color-olive: #4C7338;
-  --color-olive-dark: #2F5626;
+  --color-olive: #3E632C;
+  --color-olive-dark: #294A1E;
   --color-citron: #F9EC68;
   --color-citron-soft: #FDF5B8;
 
-  /* Quiet Hairlines */
-  --color-hairline: rgba(24, 43, 22, 0.10);
-  --color-hairline-strong: rgba(24, 43, 22, 0.20);
+  /* Crisp Quiet Hairlines */
+  --color-hairline: rgba(20, 33, 15, 0.13);
+  --color-hairline-strong: rgba(20, 33, 15, 0.24);
 }
 
 :root {
   --bg-sunlight: #FFFDF5;
-  --ink-primary: #182B16;
-  --ink-secondary: #465B41;
+  --ink-primary: #14210F;
+  --ink-secondary: #3B4C33;
   --accent-citron: #F9EC68;
-  --accent-olive: #4C7338;
-  --line-hairline: rgba(24, 43, 22, 0.10);
+  --accent-olive: #3E632C;
+  --line-hairline: rgba(20, 33, 15, 0.13);
 }
 
 @layer base {
@@ -86,13 +86,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Frosted Ice Glass surface for Section 4 */
+/* Frosted Ice Glass surface for Section 4 (crisp over boosted SummerWaves) */
 .ice-glass {
-  background: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 253, 246, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 32px rgba(76, 115, 56, 0.06);
+  border: 1px solid rgba(62, 99, 44, 0.14);
+  box-shadow: 0 10px 34px rgba(31, 74, 35, 0.08);
 }
 
 /* Sunlit Water Caustics & Komorebi shimmer (60fps GPU transform/opacity) */
@@ -157,4 +157,83 @@
 .fizz-particle {
   animation: fizz-burst var(--burst-duration, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
+}
+
+@keyframes komorebi-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, 6px, 0) rotate(2.4deg);
+  }
+}
+
+@keyframes topo-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-14px, 6px, 0) scale(1.08);
+  }
+}
+
+@keyframes mote-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--mote-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0) rotate(calc(var(--mote-rotate, 0deg) + 12deg));
+  }
+}
+
+@keyframes citrus-ripple-breathe {
+  0%,
+  100% {
+    transform: scale(0.97);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.komorebi-sway {
+  animation: komorebi-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.komorebi-sway-alt {
+  animation: komorebi-sway 11.5s ease-in-out 1.4s infinite reverse;
+  will-change: transform;
+}
+
+.topo-drift {
+  animation: topo-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mote-drift {
+  animation: mote-drift var(--mote-duration, 14s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.citrus-ripple-ring {
+  animation: citrus-ripple-breathe 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes seal-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seal-spin {
+  animation: seal-rotate 28s linear infinite;
+  will-change: transform;
 }

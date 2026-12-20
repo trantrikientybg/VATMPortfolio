@@ -1,7 +1,10 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import type { ContactData, PersonalInfo } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
+import { SectionStickers } from '../SummerStickersLayer';
+import { LemonGrainient } from '../ui/LemonGrainient';
 import { Magnet } from '../ui/Magnet';
+import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
 
 interface ContactSectionProps {
   contact: ContactData;
@@ -19,16 +22,44 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
           'linear-gradient(135deg, #1D4520 0%, #3E7531 56%, #6A9B40 100%)',
       }}
     >
+      {/* WebGL2 silky OKLab orchard-to-citron gradient backdrop */}
+      <LemonGrainient
+        colors={['#1D4520', '#2E5D28', '#3E7531', '#6A9B40', '#C9D65B']}
+        angle={135}
+        speed={0.45}
+        flow={0.65}
+        scale={1.2}
+        softness={0.9}
+        silk={0.25}
+        grainAmount={0.045}
+        grainSize={1.2}
+        grainAnimated={false}
+        interactive={true}
+        stir={0.7}
+        clickSwirl={true}
+        lightMode={false}
+        dpr={1.5}
+        className="z-0"
+      />
+
+      {/* Seamless top organic wave carving WebGL2 LemonGrainient with #F8FCF5 */}
+      <OrganicSectionDivider
+        position="top"
+        fill="#F8FCF5"
+        variant="sway"
+        className="absolute inset-x-0 top-0 z-[6] -mt-px"
+      />
+
       {/* Top-right sunlit lemon garden glow (#F7E96B/35) + water caustics shimmer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
       >
         <div
           className="caustic-shimmer absolute -top-28 -right-20 h-[34rem] w-[34rem] rounded-full blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(247, 233, 107, 0.36) 0%, rgba(249, 236, 104, 0.12) 52%, transparent 74%)',
+              'radial-gradient(circle, rgba(247, 233, 107, 0.32) 0%, rgba(249, 236, 104, 0.10) 52%, transparent 74%)',
           }}
         />
         {/* Gentle deep-orchard contrast veil behind center copy for crisp WCAG AA legibility */}
@@ -36,10 +67,12 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 76% at 50% 48%, rgba(20, 52, 23, 0.42) 0%, rgba(20, 52, 23, 0.14) 68%, transparent 100%)',
+              'radial-gradient(ellipse 68% 76% at 50% 48%, rgba(18, 46, 20, 0.50) 0%, rgba(18, 46, 20, 0.18) 68%, transparent 100%)',
           }}
         />
       </div>
+
+      <SectionStickers section="contact" />
 
       {/* Framing HD Lemon Splash (left) & HD Ice Cube (right) in safe outer margins */}
       <FloatingCitrus
@@ -57,17 +90,17 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
         imgClassName="drop-shadow-[0_20px_30px_rgba(16,42,18,0.30)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center sm:py-32 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 pt-28 pb-24 text-center sm:pt-36 sm:pb-32 lg:px-8">
         <span className="tabular-index text-[11px] font-medium tracking-[0.2em] text-citron uppercase">
           05 / LIÊN HỆ
         </span>
 
         {/* Bilingual quote */}
         <figure className="mx-auto mt-8 max-w-2xl">
-          <blockquote className="font-display text-lg font-light italic leading-relaxed text-sunlight/95 sm:text-xl">
+          <blockquote className="font-display text-lg font-light italic leading-relaxed text-white/95 sm:text-xl">
             &ldquo;{contact.quote.en}&rdquo;
           </blockquote>
-          <figcaption className="mt-2.5 text-sm text-sunlight/80">
+          <figcaption className="mt-2.5 text-sm text-white/88">
             Tạm dịch: {contact.quote.vi}
           </figcaption>
         </figure>
@@ -123,7 +156,7 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
 
         {/* Refined footer line */}
         <div className="mx-auto mt-12 max-w-2xl border-t border-white/25 pt-7">
-          <p className="tabular-index text-xs leading-relaxed text-sunlight/80">
+          <p className="tabular-index text-xs leading-relaxed text-white/86">
             {contact.footerLine}
           </p>
         </div>
