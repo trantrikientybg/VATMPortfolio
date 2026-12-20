@@ -4,6 +4,8 @@ import { portfolioData, type SectionId } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { SummerAtmosphere } from './components/SummerAtmosphere';
 import { PaperGrain } from './components/ui/PaperGrain';
+import { SummerCurvedRibbon } from './components/ui/SummerCurvedRibbon';
+import { VelocityTickerBand } from './components/ui/VelocityTickerBand';
 import { LemonadeCraftingRail } from './components/scroll/LemonadeCraftingRail';
 import { MiniLemonadeProgress } from './components/scroll/MiniLemonadeProgress';
 import { HeroSection } from './components/sections/HeroSection';
@@ -196,11 +198,13 @@ export function App() {
           personal={portfolioData.personal}
         />
         <AboutSection about={portfolioData.about} />
+        <SummerCurvedRibbon />
         <JourneySection
           journey={portfolioData.journey}
           onModalOpenChange={handleModalOpenChange}
           onStageSwitch={handleStageSwitch}
         />
+        <VelocityTickerBand />
         <ReflectionSection reflection={portfolioData.reflection} />
       </main>
 

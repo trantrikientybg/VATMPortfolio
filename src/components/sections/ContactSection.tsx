@@ -3,6 +3,7 @@ import type { ContactData, PersonalInfo } from '../../data/portfolioData';
 import { FloatingCitrus } from '../FloatingCitrusLayer';
 import { LemonGrainient } from '../ui/LemonGrainient';
 import { Magnet } from '../ui/Magnet';
+import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
 
 interface ContactSectionProps {
   contact: ContactData;
@@ -38,6 +39,14 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
         lightMode={false}
         dpr={1.5}
         className="z-0"
+      />
+
+      {/* Seamless top organic wave carving WebGL2 LemonGrainient with #F8FCF5 */}
+      <OrganicSectionDivider
+        position="top"
+        fill="#F8FCF5"
+        variant="sway"
+        className="absolute inset-x-0 top-0 z-[6] -mt-px"
       />
 
       {/* Top-right sunlit lemon garden glow (#F7E96B/35) + water caustics shimmer */}
@@ -78,7 +87,7 @@ export function ContactSection({ contact, personal }: ContactSectionProps) {
         imgClassName="drop-shadow-[0_20px_30px_rgba(16,42,18,0.30)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center sm:py-32 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 pt-28 pb-24 text-center sm:pt-36 sm:pb-32 lg:px-8">
         <span className="tabular-index text-[11px] font-medium tracking-[0.2em] text-citron uppercase">
           05 / LIÊN HỆ
         </span>

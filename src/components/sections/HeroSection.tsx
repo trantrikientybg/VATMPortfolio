@@ -8,8 +8,10 @@ import {
 } from 'motion/react';
 import type { HeroData, PersonalInfo } from '../../data/portfolioData';
 import { BlurText } from '../ui/BlurText';
+import { BotanicalSeal } from '../ui/BotanicalSeal';
 import { Highlighter } from '../ui/Highlighter';
 import { KomorebiShadows } from '../ui/KomorebiShadows';
+import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
 import { SunlitSideRays } from '../ui/SunlitSideRays';
 
 interface HeroSectionProps {
@@ -62,7 +64,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
       ref={sectionRef}
       id="mo-dau"
       aria-labelledby="hero-heading"
-      className="relative scroll-mt-20 overflow-x-clip bg-gradient-to-b from-[#FFFDF5] via-[#FFFDF5] to-[#F4FAF0] pt-22 pb-16 sm:pt-24 sm:pb-20 lg:flex lg:min-h-[calc(100vh-0.5rem)] lg:flex-col lg:justify-center lg:pt-20 lg:pb-16"
+      className="relative scroll-mt-20 overflow-x-clip bg-gradient-to-b from-[#FFFDF5] via-[#FFFDF5] to-[#FFFBF0] pt-22 pb-20 sm:pt-24 sm:pb-24 lg:flex lg:min-h-[calc(100vh-0.5rem)] lg:flex-col lg:justify-center lg:pt-20 lg:pb-20"
     >
       {/* Morning Sunlight Pool, WebGL2 Sun Rays & Komorebi foliage shadows */}
       <div
@@ -146,28 +148,32 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
               </span>
             </h1>
 
-            {/* Author metadata block with 1px botanical olive vertical rule */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: 0.18,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-9 border-l border-olive pl-5"
-            >
-              <p className="text-xs font-medium tracking-[0.14em] text-ink">
-                {personal.fullName.toUpperCase()}
-              </p>
-              <p className="mt-1.5 text-sm text-ink-muted">
-                Sinh viên {personal.major.replace(/^Ngành\s+/i, 'ngành ')} ·{' '}
-                {personal.universityShort}
-              </p>
-              <p className="mt-1 tabular-index text-xs tracking-[0.08em] text-olive">
-                MSSV: {personal.studentId}
-              </p>
-            </motion.div>
+            {/* Author metadata block + Botanical circular editorial seal */}
+            <div className="mt-9 flex max-w-xl items-center justify-between gap-6">
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.45,
+                  delay: 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="border-l border-olive pl-5"
+              >
+                <p className="text-xs font-medium tracking-[0.14em] text-ink">
+                  {personal.fullName.toUpperCase()}
+                </p>
+                <p className="mt-1.5 text-sm text-ink-muted">
+                  Sinh viên {personal.major.replace(/^Ngành\s+/i, 'ngành ')} ·{' '}
+                  {personal.universityShort}
+                </p>
+                <p className="mt-1 tabular-index text-xs tracking-[0.08em] text-olive">
+                  MSSV: {personal.studentId}
+                </p>
+              </motion.div>
+
+              <BotanicalSeal className="hidden shrink-0 sm:flex" />
+            </div>
 
             {/* Hairline divider + Bilingual quote */}
             <motion.figure
@@ -308,6 +314,14 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
           </motion.div>
         </div>
       </div>
+
+      {/* Seamless organic wave transition from Hero (#FFFBF0) into About (#F4FAF0) */}
+      <OrganicSectionDivider
+        position="bottom"
+        fill="#F4FAF0"
+        variant="gentle"
+        className="absolute inset-x-0 bottom-0 z-[6] -mb-px"
+      />
     </section>
   );
 }

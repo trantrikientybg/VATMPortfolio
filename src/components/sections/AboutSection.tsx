@@ -4,6 +4,7 @@ import { BlurText } from '../ui/BlurText';
 import { BotanicalDotPattern } from '../ui/BotanicalDotPattern';
 import { BotanicalTopography } from '../ui/BotanicalTopography';
 import { KomorebiShadows } from '../ui/KomorebiShadows';
+import { OrganicSectionDivider } from '../ui/OrganicSectionDivider';
 
 interface AboutSectionProps {
   about: AboutData;
@@ -139,6 +140,14 @@ export function AboutSection({ about }: AboutSectionProps) {
             'linear-gradient(135deg, #1F4A23 0%, #3A6E31 60%, #568C3B 100%)',
         }}
       >
+        {/* Seamless top organic wave carving Mission gradient with #F4FAF0 */}
+        <OrganicSectionDivider
+          position="top"
+          fill="#F4FAF0"
+          variant="sway"
+          className="absolute inset-x-0 top-0 z-[6] -mt-px"
+        />
+
         {/* Organic topographic contour lines & filtered orchard light */}
         <BotanicalTopography className="opacity-[0.22]" />
         <KomorebiShadows variant="mission" />
@@ -153,16 +162,16 @@ export function AboutSection({ about }: AboutSectionProps) {
           }}
         />
 
-        {/* Scroll-rotating HD Lemon Slice tucked cleanly at bottom-right corner on xl+ */}
+        {/* Scroll-rotating HD Lemon Slice tucked cleanly above bottom wave on xl+ */}
         <FloatingCitrus
           asset="lemon-slice.png"
           yRange={[20, -24]}
           rotateRange={[0, 75]}
-          className="absolute -bottom-10 right-16 z-[5] hidden w-32 opacity-90 xl:block"
+          className="absolute right-16 bottom-2 z-[5] hidden w-28 opacity-90 xl:block"
           imgClassName="drop-shadow-[0_22px_34px_rgba(16,42,18,0.38)]"
         />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 sm:py-24 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-28 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left mission narrative */}
             <div className="lg:col-span-5">
@@ -195,6 +204,15 @@ export function AboutSection({ about }: AboutSectionProps) {
             </div>
           </div>
         </div>
+
+        {/* Seamless bottom organic wave carving Mission gradient into Citrus Cream (#FFFBE6) */}
+        <OrganicSectionDivider
+          position="bottom"
+          fill="#FFFBE6"
+          variant="gentle"
+          flipX
+          className="absolute inset-x-0 bottom-0 z-[6] -mb-px"
+        />
       </div>
     </section>
   );

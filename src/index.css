@@ -224,6 +224,20 @@
   will-change: transform;
 }
 
+@keyframes seal-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seal-spin {
+  animation: seal-rotate 28s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -237,7 +251,8 @@
   .komorebi-sway-alt,
   .topo-drift,
   .mote-drift,
-  .citrus-ripple-ring {
+  .citrus-ripple-ring,
+  .seal-spin {
     animation: none !important;
   }
 

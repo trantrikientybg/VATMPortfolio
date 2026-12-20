@@ -1,3 +1,11 @@
+import { useRef } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import {
   BookOpen,
   Compass,
@@ -36,11 +44,27 @@ function renderSkillIcon(iconKey: DigitalSkill['iconKey']) {
 }
 
 export function ReflectionSection({ reflection }: ReflectionSectionProps) {
+  const closingRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = !!useReducedMotion();
+
+  const { scrollYProgress: closingProgress } = useScroll({
+    target: closingRef,
+    offset: ['start end', 'center center'],
+  });
+  const smoothClosing = useSpring(closingProgress, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const closingScale = useTransform(smoothClosing, [0, 1], [0.95, 1]);
+  const closingY = useTransform(smoothClosing, [0, 1], [24, 0]);
+  const closingOpacity = useTransform(smoothClosing, [0, 1], [0.85, 1]);
+
   return (
     <section
       id="nhin-lai"
       aria-labelledby="reflection-heading"
-      className="relative scroll-mt-20 overflow-x-clip bg-ice-frost py-24 sm:py-28"
+      className="relative scroll-mt-20 overflow-x-clip bg-ice-frost pt-24 pb-28 sm:pt-28 sm:pb-32"
     >
       {/* Sticky WebGL2 viewport-sized SummerWaves spanning all 5 blocks at 60 FPS */}
       <div
@@ -286,39 +310,52 @@ export function ReflectionSection({ reflection }: ReflectionSectionProps) {
           </div>
         </div>
 
-        {/* Block 5: Sunlit Pull-Quote ("Lời kết") with balanced HD Lemon Slice & Ice Cube */}
-        <article className="relative overflow-hidden rounded-2xl border border-white/85 bg-[#FDF5B8]/65 px-7 py-14 text-center shadow-[0_14px_40px_-18px_rgba(76,115,56,0.14)] backdrop-blur-md sm:px-14 sm:py-16 md:px-28">
-          {/* Top-left HD Lemon Slice */}
-          <FloatingCitrus
-            asset="lemon-slice.png"
-            yRange={[12, -14]}
-            rotateRange={[-10, 16]}
-            className="absolute top-4 left-4 z-[5] hidden w-20 opacity-90 md:block lg:top-5 lg:left-6 lg:w-24"
-          />
+        {/* Block 5: Sunlit Pull-Quote ("Lời kết") with subtle scroll-linked expansion & opposing citrus parallax */}
+        <div ref={closingRef}>
+          <motion.article
+            style={
+              prefersReduced
+                ? undefined
+                : {
+                    scale: closingScale,
+                    y: closingY,
+                    opacity: closingOpacity,
+                  }
+            }
+            className="relative overflow-hidden rounded-2xl border border-white/85 bg-[#FDF5B8]/65 px-7 py-14 text-center shadow-[0_14px_40px_-18px_rgba(76,115,56,0.14)] backdrop-blur-md will-change-transform sm:px-14 sm:py-16 md:px-28"
+          >
+            {/* Top-left HD Lemon Slice — opposing parallax upward */}
+            <FloatingCitrus
+              asset="lemon-slice.png"
+              yRange={[20, -22]}
+              rotateRange={[-12, 18]}
+              className="absolute top-4 left-4 z-[5] hidden w-20 opacity-90 md:block lg:top-5 lg:left-6 lg:w-24"
+            />
 
-          {/* Bottom-right HD Ice Cube */}
-          <FloatingCitrus
-            asset="ice-cube.png"
-            yRange={[14, -12]}
-            rotateRange={[8, -10]}
-            className="absolute right-4 bottom-4 z-[5] hidden w-18 opacity-90 md:block lg:right-6 lg:bottom-5 lg:w-22"
-          />
+            {/* Bottom-right HD Ice Cube — opposing parallax downward */}
+            <FloatingCitrus
+              asset="ice-cube.png"
+              yRange={[-18, 22]}
+              rotateRange={[10, -12]}
+              className="absolute right-4 bottom-4 z-[5] hidden w-18 opacity-90 md:block lg:right-6 lg:bottom-5 lg:w-22"
+            />
 
-          <div className="relative z-10">
-            <span className="text-[11px] font-medium tracking-[0.2em] text-olive uppercase">
-              {reflection.closingTitle}
-            </span>
-            <blockquote className="mx-auto mt-6 max-w-2xl font-display text-2xl font-light italic leading-[1.55] text-ink sm:text-3xl">
-              &ldquo;Just like a fresh summer breeze, every new experience
-              brings new energy. Mỗi bài học, mỗi thử thách đều là một cơ hội để
-              mình làm mới bản thân và tiến gần hơn đến{' '}
-              <Highlighter color="rgba(255, 255, 255, 0.72)" delay={0.2}>
-                phiên bản tốt nhất
-              </Highlighter>{' '}
-              của chính mình.&rdquo;
-            </blockquote>
-          </div>
-        </article>
+            <div className="relative z-10">
+              <span className="text-[11px] font-medium tracking-[0.2em] text-olive uppercase">
+                {reflection.closingTitle}
+              </span>
+              <blockquote className="mx-auto mt-6 max-w-2xl font-display text-2xl font-light italic leading-[1.55] text-ink sm:text-3xl">
+                &ldquo;Just like a fresh summer breeze, every new experience
+                brings new energy. Mỗi bài học, mỗi thử thách đều là một cơ hội để
+                mình làm mới bản thân và tiến gần hơn đến{' '}
+                <Highlighter color="rgba(255, 255, 255, 0.72)" delay={0.2}>
+                  phiên bản tốt nhất
+                </Highlighter>{' '}
+                của chính mình.&rdquo;
+              </blockquote>
+            </div>
+          </motion.article>
+        </div>
       </div>
     </section>
   );
