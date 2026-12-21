@@ -178,9 +178,9 @@ export const portfolioData: PortfolioData = {
       vi: 'Không ngừng học hỏi, luôn tò mò và để mỗi trải nghiệm mới làm hành trình của mình thêm rực rỡ.',
     },
     illustrationTag: 'Tuệ Mai',
-    heroImage: './images/hero-lemonade.png',
+    heroImage: './images/avatar.png',
     heroImageAlt:
-      'Ly nước chanh mùa hè dưới ánh nắng xuyên kẽ lá với lát chanh vàng tươi và lá bạc hà mát lạnh',
+      'Chân dung Vũ Anh Tuệ Mai trong tà áo dài trắng cầm chong chóng dưới nắng hè',
   },
 
   about: {

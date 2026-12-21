@@ -42,7 +42,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
   const watermarkX = useTransform(smoothScroll, [0, 1], [0, -45]);
 
   const base = import.meta.env.BASE_URL;
-  const heroImageUrl = `${base}images/hero-lemonade.png`;
+  const heroImageUrl = `${base}images/avatar.png`;
   const lemonSliceUrl = `${base}images/lemon-slice.png`;
   const iceCubeUrl = `${base}images/ice-cube.png`;
 
@@ -209,7 +209,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
             style={{ perspective: 1000 }}
             className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
           >
-            {/* Base Poster Frame: hero-lemonade.png */}
+            {/* Base Poster Frame: avatar.png */}
             <div
               style={{
                 transform: `rotateX(${(-pointer.y * 3.5).toFixed(2)}deg) rotateY(${(pointer.x * 3.5).toFixed(2)}deg)`,
@@ -224,7 +224,7 @@ export function HeroSection({ hero, personal }: HeroSectionProps) {
                   src={heroImageUrl}
                   alt={hero.heroImageAlt}
                   fetchPriority="high"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-[50%_28%] transition-transform duration-700 ease-out hover:scale-[1.03]"
                 />
               </div>
 
